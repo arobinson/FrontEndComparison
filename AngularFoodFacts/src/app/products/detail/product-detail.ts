@@ -1,25 +1,29 @@
-import { Component, inject, computed, signal, effect } from '@angular/core';
-import { Router, ActivatedRoute } from '@angular/router';
+import { Component, inject, computed, input, linkedSignal } from '@angular/core';
+import { Router } from '@angular/router';
+import { traverseBackToList } from 'shared-types';
 import { FoodFacts, ProductViewModel } from '../food-facts';
-import { MockProductViewModel } from 'shared-types';
-import { ProgressBar } from '../../shared/progress-bar/progress-bar';
-import { GradeBadge } from '../../shared/grade-badge/grade-badge';
-import { NovaDots } from '../../shared/nova-dots/nova-dots';
-import { ProductImage } from '../../shared/product-image/product-image';
-import { TruncatedText } from '../../shared/truncated-text/truncated-text';
-import { LargeCounter } from '../../shared/large-counter/large-counter';
-import { AbsoluteDate } from '../../shared/absolute-date/absolute-date';
-import { RelativeDate } from '../../shared/relative-date/relative-date';
-import { BooleanYesno } from '../../shared/boolean-yesno/boolean-yesno';
-import { DecimalUnits } from '../../shared/decimal-units/decimal-units';
-import { TimeFormat } from '../../shared/time-format/time-format';
-import { StarRating } from '../../shared/star-rating/star-rating';
-import { ColorPill } from '../../shared/color-pill/color-pill';
-import { AffButton } from '../../shared/aff-button/aff-button';
+import { ProgressBar } from '../../display/progress-bar/progress-bar';
+import { GradeBadge } from '../../display/grade-badge/grade-badge';
+import { NovaDots } from '../../display/nova-dots/nova-dots';
+import { ProductImage } from '../../display/product-image/product-image';
+import { TruncatedText } from '../../display/truncated-text/truncated-text';
+import { LargeCounter } from '../../display/large-counter/large-counter';
+import { AbsoluteDate } from '../../display/absolute-date/absolute-date';
+import { RelativeDate } from '../../display/relative-date/relative-date';
+import { BooleanYesno } from '../../display/boolean-yesno/boolean-yesno';
+import { DecimalUnits } from '../../display/decimal-units/decimal-units';
+import { TimeFormat } from '../../display/time-format/time-format';
+import { StarRating } from '../../display/star-rating/star-rating';
+import { ColorPill } from '../../display/color-pill/color-pill';
+import { AffButton } from '../../controls/aff-button/aff-button';
+
+/** ISO string for a date (empty when absent), as the date display components take strings */
+const toIso = (date: Date | undefined): string => (date ? date.toISOString() : '');
 
 @Component({
   selector: 'aff-product-detail',
   imports: [
+    AffButton,
     ProgressBar,
     GradeBadge,
     NovaDots,
@@ -33,125 +37,82 @@ import { AffButton } from '../../shared/aff-button/aff-button';
     TimeFormat,
     StarRating,
     ColorPill,
-    AffButton,
   ],
   templateUrl: './product-detail.html',
   styleUrl: './product-detail.css',
 })
 export class ProductDetail {
   readonly #router = inject(Router);
-  readonly #route = inject(ActivatedRoute);
   readonly #foodFacts = inject(FoodFacts);
 
-  readonly id = signal(this.#route.snapshot.params['id']);
+  /** The `:id` route parameter (bound by withComponentInputBinding; updates when the route is reused) */
+  readonly id = input.required<string>();
   readonly productResource = this.#foodFacts.createProductResource(this.id);
   readonly adjacentResource = this.#foodFacts.createAdjacentProductsResource(
     this.id,
   );
 
-  // Keep previous product value during loading to prevent component destruction
-  readonly product = signal<ProductViewModel | null>(null);
+  // Keep the previous product shown while the next one loads (prevents component destruction)
+  readonly product = linkedSignal<
+    ProductViewModel | null | undefined,
+    ProductViewModel | null
+  >({
+    source: () =>
+      this.productResource.hasValue() ? this.productResource.value() : undefined,
+    computation: (current, previous) => current ?? previous?.value ?? null,
+  });
 
-  constructor() {
-    // Update id signal when route params change (component is reused)
-    this.#route.params.subscribe((params) => {
-      this.id.set(params['id']);
-    });
-
-    // Effect to update product signal, preserving previous value during loading
-    effect(() => {
-      const current = this.productResource.value();
-      if (current) {
-        this.product.set(current);
-      }
-    });
-  }
-
-  readonly isLoading = computed(
-    () => this.productResource.status() === 'loading',
+  readonly #adjacent = computed(() =>
+    this.adjacentResource.hasValue() ? this.adjacentResource.value() : null,
   );
+
+  /** Each product's description opens collapsed, including after Previous/Next */
+  readonly descriptionExpanded = linkedSignal({ source: this.id, computation: () => false });
+
+  readonly isLoading = this.productResource.isLoading;
   readonly isError = computed(() => this.productResource.status() === 'error');
-  readonly hasData = computed(
-    () =>
-      this.productResource.status() === 'resolved' &&
-      this.productResource.value(),
-  );
+  readonly createdDate = computed(() => toIso(this.product()?.createdDate));
 
-  readonly createdDate = computed(() => {
-    let result: string;
-    const date = this.productResource.value()?.createdDate;
-    if (date) {
-      result = date.toISOString();
-    } else {
-      result = '';
-    }
-    return result;
-  });
+  readonly lastModifiedDate = computed(() => toIso(this.product()?.lastUpdated));
 
-  readonly lastModifiedDate = computed(() => {
-    let result: string;
-    const date = this.productResource.value()?.lastUpdated;
-    if (date) {
-      result = date.toISOString();
-    } else {
-      result = '';
-    }
-    return result;
-  });
+  readonly releaseDate = computed(() => toIso(this.product()?.releaseDate));
 
-  readonly releaseDate = computed(() => {
-    let result: string;
-    const date = this.productResource.value()?.releaseDate;
-    if (date) {
-      result = date.toISOString();
-    } else {
-      result = '';
-    }
-    return result;
-  });
-
-  readonly nextRestockDate = computed(() => {
-    let result: string;
-    const date = this.productResource.value()?.nextRestockDate;
-    if (date) {
-      result = date.toISOString();
-    } else {
-      result = '';
-    }
-    return result;
-  });
+  readonly nextRestockDate = computed(() => toIso(this.product()?.nextRestockDate));
 
   readonly hasPrevious = computed(() => {
-    const adjacent = this.adjacentResource.value();
+    const adjacent = this.#adjacent();
     return adjacent?.previousId != null;
   });
 
   readonly hasNext = computed(() => {
-    const adjacent = this.adjacentResource.value();
+    const adjacent = this.#adjacent();
     return adjacent?.nextId != null;
   });
 
   readonly positionInfo = computed(() => {
-    const adjacent = this.adjacentResource.value();
+    const adjacent = this.#adjacent();
     if (adjacent) {
       return `${adjacent.currentIndex} of ${adjacent.total}`;
     }
     return '';
   });
 
+  /** Back to the list as it was left (page and filters are in its URL); a fresh list if it is not in history */
   navigateToList(): void {
-    this.#router.navigate(['/list']);
+    if (!traverseBackToList()) {
+      this.#router.navigate(['/list']);
+    }
   }
 
   navigateToPrevious(): void {
-    const adjacent = this.adjacentResource.value();
+    const adjacent = this.#adjacent();
     if (adjacent?.previousId) {
       this.#router.navigate(['/detail', adjacent.previousId]);
     }
   }
 
   navigateToNext(): void {
-    const adjacent = this.adjacentResource.value();
+    const adjacent = this.#adjacent();
     if (adjacent?.nextId) {
       this.#router.navigate(['/detail', adjacent.nextId]);
     }

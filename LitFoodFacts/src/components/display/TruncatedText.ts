@@ -1,5 +1,6 @@
 import { LitElement, html, css } from 'lit';
-import { customElement, property, state } from 'lit/decorators.js';
+import { customElement, property } from 'lit/decorators.js';
+import '../controls/lit-button.js';
 
 @customElement('truncated-text')
 export class TruncatedText extends LitElement {
@@ -14,36 +15,17 @@ export class TruncatedText extends LitElement {
       flex: 1;
       word-break: break-word;
     }
-
-    .toggle-button {
-      background: none;
-      border: none;
-      color: #0066cc;
-      cursor: pointer;
-      font-size: 12px;
-      padding: 2px 6px;
-      text-decoration: underline;
-      white-space: nowrap;
-    }
-
-    .toggle-button:hover {
-      color: #004499;
-    }
-
-    .toggle-button:focus {
-      outline: 2px solid #0066cc;
-      outline-offset: 2px;
-    }
   `;
 
-  @property({ type: String })
+  @property()
   value = '';
 
   @property({ type: Number })
   maxLength = 50;
 
-  @state()
-  private isExpanded = false;
+  /** Controlled: the parent owns the expanded state and listens for `expanded-change` */
+  @property({ type: Boolean })
+  expanded = false;
 
   private get shouldTruncate(): boolean {
     return (this.value?.length ?? 0) > this.maxLength;
@@ -51,14 +33,14 @@ export class TruncatedText extends LitElement {
 
   private get displayText(): string {
     const text = this.value || '';
-    if (this.shouldTruncate && !this.isExpanded) {
+    if (this.shouldTruncate && !this.expanded) {
       return text.substring(0, this.maxLength - 3) + '...';
     }
     return text;
   }
 
   private toggleExpanded() {
-    this.isExpanded = !this.isExpanded;
+    this.dispatchEvent(new CustomEvent('expanded-change', { detail: !this.expanded, bubbles: true }));
   }
 
   render() {
@@ -67,16 +49,16 @@ export class TruncatedText extends LitElement {
         <span class="text-content">${this.displayText}</span>
         ${this.shouldTruncate
           ? html`
-              <button
-                class="toggle-button"
-                @click="${this.toggleExpanded}"
-                type="button"
-              >
-                ${this.isExpanded ? 'Show less' : 'Show more'}
-              </button>
+              <lit-button variant="tertiary" size="sm" extra-class="toggle-button" @button-click=${this.toggleExpanded}>${this.expanded ? 'Show less' : 'Show more'}</lit-button>
             `
           : ''}
       </div>
     `;
+  }
+}
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'truncated-text': TruncatedText;
   }
 }

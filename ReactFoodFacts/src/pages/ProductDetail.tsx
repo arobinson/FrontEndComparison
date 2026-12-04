@@ -1,5 +1,6 @@
-import { useMemo, useCallback } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useState } from 'react';
+import { useParams, useNavigate } from 'react-router';
+import { traverseBackToList } from 'shared-types';
 import { useProduct } from '../hooks/useProduct';
 import {
   ProgressBar,
@@ -16,6 +17,7 @@ import {
   StarRating,
   ColorPill,
 } from '../components/display';
+import { Button } from '../components/controls';
 import './ProductDetail.css';
 
 const ProductDetail = () => {
@@ -23,21 +25,28 @@ const ProductDetail = () => {
   const navigate = useNavigate();
   const { product, loading, error, adjacent } = useProduct(code ?? '');
 
-  const navigateToList = useCallback(() => {
-    navigate('/list');
-  }, [navigate]);
+  // Each product's description opens collapsed, including after Previous/Next
+  const [expandedCode, setExpandedCode] = useState<string | null>(null);
+  const descriptionExpanded = expandedCode === code;
 
-  const navigateToPrevious = useCallback(() => {
+  // Back to the list as it was left (page and filters are in its URL); a fresh list if it is not in history
+  const navigateToList = () => {
+    if (!traverseBackToList()) {
+      navigate('/list');
+    }
+  };
+
+  const navigateToPrevious = () => {
     if (adjacent?.previousId) {
       navigate(`/detail/${adjacent.previousId}`);
     }
-  }, [navigate, adjacent]);
+  };
 
-  const navigateToNext = useCallback(() => {
+  const navigateToNext = () => {
     if (adjacent?.nextId) {
       navigate(`/detail/${adjacent.nextId}`);
     }
-  }, [navigate, adjacent]);
+  };
 
   const hasPrevious = adjacent?.previousId != null;
   const hasNext = adjacent?.nextId != null;
@@ -58,25 +67,13 @@ const ProductDetail = () => {
     return result;
   };
 
-  const createdDate = useMemo(
-    () => toISOString(product?.createdDate),
-    [product?.createdDate]
-  );
+  const createdDate = toISOString(product?.createdDate);
 
-  const lastModifiedDate = useMemo(
-    () => toISOString(product?.lastUpdated),
-    [product?.lastUpdated]
-  );
+  const lastModifiedDate = toISOString(product?.lastUpdated);
 
-  const releaseDate = useMemo(
-    () => toISOString(product?.releaseDate),
-    [product?.releaseDate]
-  );
+  const releaseDate = toISOString(product?.releaseDate);
 
-  const nextRestockDate = useMemo(
-    () => toISOString(product?.nextRestockDate),
-    [product?.nextRestockDate]
-  );
+  const nextRestockDate = toISOString(product?.nextRestockDate);
 
   let content;
   if (product) {
@@ -86,7 +83,7 @@ const ProductDetail = () => {
           <h1>{product.productName || 'Unknown Product'}</h1>
           <div className="header-meta">
             <span className="product-code">Code: {product.code}</span>
-            {product.qualityScore && <ProgressBar value={product.qualityScore} />}
+            {!!product.qualityScore && <ProgressBar value={product.qualityScore} />}
           </div>
         </div>
 
@@ -118,7 +115,11 @@ const ProductDetail = () => {
                 <>
                   <dt>Description</dt>
                   <dd>
-                    <TruncatedText value={product.description} />
+                    <TruncatedText
+                      value={product.description}
+                      expanded={descriptionExpanded}
+                      onExpandedChange={(expanded) => setExpandedCode(expanded ? (code ?? null) : null)}
+                    />
                   </dd>
                 </>
               )}
@@ -234,11 +235,11 @@ const ProductDetail = () => {
           )}
 
           {/* Statistics Section */}
-          {(product.unitsSold || product.reviewCount) && (
+          {!!(product.unitsSold || product.reviewCount) && (
             <div className="stats-section">
               <h2>Statistics</h2>
               <dl className="info-list">
-                {product.unitsSold && (
+                {!!product.unitsSold && (
                   <>
                     <dt>Units Sold</dt>
                     <dd>
@@ -247,7 +248,7 @@ const ProductDetail = () => {
                   </>
                 )}
 
-                {product.reviewCount && (
+                {!!product.reviewCount && (
                   <>
                     <dt>Review Count</dt>
                     <dd>
@@ -579,31 +580,31 @@ const ProductDetail = () => {
   return (
     <div className="product-detail-container">
       <div className="navigation-bar">
-        <button onClick={navigateToList} className="back-button">
+        <Button className="back-button" onClick={navigateToList}>
           ← Back to List
-        </button>
+        </Button>
         <div className="product-navigation">
-          <button
-            onClick={navigateToPrevious}
-            disabled={!hasPrevious}
+          <Button
             className="nav-button"
+            disabled={!hasPrevious}
+            onClick={navigateToPrevious}
           >
             ← Previous
-          </button>
+          </Button>
           <span className="position-info">{positionInfo}</span>
-          <button
-            onClick={navigateToNext}
-            disabled={!hasNext}
+          <Button
             className="nav-button"
+            disabled={!hasNext}
+            onClick={navigateToNext}
           >
             Next →
-          </button>
+          </Button>
         </div>
       </div>
       <div className="detail-area">
         {loading && (
           <div className="loading-overlay">
-            <span className="loading-indicator">⏳ Loading...</span>
+            <div className="loading-indicator">Loading...</div>
           </div>
         )}
         {content}

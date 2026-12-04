@@ -1,10 +1,17 @@
 {
   "name": "frontend-framework-comparison",
   "version": "1.0.0",
-  "description": "Performance and bundle size comparison across Angular, React, Svelte, and SolidJS frameworks",
+  "description": "Performance and bundle size comparison across Angular, React, Svelte, SolidJS, Lit, Vue, and Preact",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@9.0.0",
+  "packageManager": "pnpm@12.1.0",
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "24.22.2",
+      "onFail": "download"
+    }
+  },
   "scripts": {
     "install:all": "pnpm install",
     "build:all": "pnpm -r build",
@@ -13,11 +20,19 @@
     "build:svelte": "pnpm --filter SvelteFoodFacts build",
     "build:solid": "pnpm --filter SolidFoodFacts build",
     "build:lit": "pnpm --filter LitFoodFacts build",
+    "build:vue": "pnpm --filter vue-food-facts build",
+    "build:preact": "pnpm --filter preact-food-facts build",
+    "build:vue-vapor": "pnpm --filter vue-vapor-food-facts build",
+    "build:solid-2": "pnpm --filter solid-2-food-facts build",
     "dev:angular": "pnpm --filter AngularFoodFacts dev",
     "dev:react": "pnpm --filter ReactFoodFacts dev",
     "dev:svelte": "pnpm --filter SvelteFoodFacts dev",
     "dev:solid": "pnpm --filter SolidFoodFacts dev",
     "dev:lit": "pnpm --filter LitFoodFacts dev",
+    "dev:vue": "pnpm --filter vue-food-facts dev",
+    "dev:preact": "pnpm --filter preact-food-facts dev",
+    "dev:vue-vapor": "pnpm --filter vue-vapor-food-facts dev",
+    "dev:solid-2": "pnpm --filter solid-2-food-facts dev",
     "test:all": "pnpm -r test",
     "test:angular": "pnpm --filter AngularFoodFacts test",
     "test:react": "pnpm --filter ReactFoodFacts test",
@@ -32,7 +47,7 @@
     "benchmark:dev-startup": "node performance-tests/dev-server-benchmark.js",
     "generate:charts": "node performance-tests/generate-charts.js",
     "generate:blog": "node performance-tests/generate-blog-report.js",
-    "perf:build": "rm -rf perf-dist && mkdir perf-dist && cp perf-serve.json perf-dist/serve.json && pnpm --filter angular-food-facts build:perf && pnpm --filter react-food-facts build:perf && pnpm --filter svelte-food-facts build:perf && pnpm --filter solid-food-facts build:perf && pnpm --filter lit-food-facts build:perf",
+    "perf:build": "rm -rf perf-dist && mkdir perf-dist && cp perf-serve.json perf-dist/serve.json && pnpm --filter angular-food-facts build:perf && pnpm --filter react-food-facts build:perf && pnpm --filter svelte-food-facts build:perf && pnpm --filter solid-food-facts build:perf && pnpm --filter lit-food-facts build:perf && pnpm --filter vue-food-facts build:perf && pnpm --filter preact-food-facts build:perf && pnpm --filter vue-vapor-food-facts build:perf && pnpm --filter solid-2-food-facts build:perf",
     "perf:serve": "serve perf-dist -l 8888",
     "perf:build:serve": "pnpm run perf:build && pnpm run perf:serve",
     "format": "prettier --write .",
@@ -47,21 +62,25 @@
     "SvelteFoodFacts",
     "SolidFoodFacts",
     "LitFoodFacts",
+    "VueFoodFacts",
+    "PreactFoodFacts",
+    "VueVaporFoodFacts",
+    "Solid2FoodFacts",
     "performance-tests"
   ],
   "devDependencies": {
-    "@types/node": "^20.0.0",
+    "@types/node": "^24.19.2",
     "@typescript-eslint/eslint-plugin": "^6.0.0",
     "@typescript-eslint/parser": "^6.0.0",
     "eslint": "^8.57.0",
     "prettier": "^3.2.0",
     "puppeteer": "^21.0.0",
-    "serve": "^14.2.5",
-    "typescript": "^5.3.0"
+    "serve": "^14.2.6",
+    "typescript": "~6.0.3"
   },
   "engines": {
-    "node": ">=18.0.0",
-    "pnpm": ">=8.0.0"
+    "node": ">=24.15.0",
+    "pnpm": ">=12.0.0"
   },
   "keywords": [
     "frontend",
@@ -72,7 +91,9 @@
     "react",
     "svelte",
     "solidjs",
-    "lit"
+    "lit",
+    "vue",
+    "preact"
   ],
   "author": "",
   "license": "MIT"

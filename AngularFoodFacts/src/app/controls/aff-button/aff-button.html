@@ -1,0 +1,7 @@
+<button
+  [attr.class]="classes()"
+  [type]="type()"
+  [disabled]="disabled()"
+  [attr.popovertarget]="popoverTarget()"
+  (click)="clicked.emit($event)"
+><ng-content /></button>

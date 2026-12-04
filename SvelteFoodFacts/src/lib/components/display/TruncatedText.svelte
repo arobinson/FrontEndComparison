@@ -1,29 +1,34 @@
 <script lang="ts">
-  let { value, maxLength = 50 }: { value: string; maxLength?: number } = $props();
+  import Button from '#lib/components/controls/Button.svelte';
 
-  let isExpanded = $state(false);
+  // Controlled: the parent owns the expanded state and binds it with bind:expanded
+  let {
+    value,
+    maxLength = 50,
+    expanded = $bindable(false),
+  }: { value: string; maxLength?: number; expanded?: boolean } = $props();
 
   let shouldTruncate = $derived((value?.length ?? 0) > maxLength);
 
-  let displayText = $derived(() => {
+  let displayText = $derived.by(() => {
     const text = value || '';
-    if (shouldTruncate && !isExpanded) {
+    if (shouldTruncate && !expanded) {
       return text.substring(0, maxLength - 3) + '...';
     }
     return text;
   });
 
   function toggleExpanded() {
-    isExpanded = !isExpanded;
+    expanded = !expanded;
   }
 </script>
 
 <div class="truncated-text">
-  <span class="text-content">{displayText()}</span>
+  <span class="text-content">{displayText}</span>
   {#if shouldTruncate}
-    <button class="toggle-button" onclick={toggleExpanded} type="button">
-      {isExpanded ? 'Show less' : 'Show more'}
-    </button>
+    <Button variant="tertiary" size="sm" class="toggle-button" onclick={toggleExpanded}>
+      {expanded ? 'Show less' : 'Show more'}
+    </Button>
   {/if}
 </div>
 
@@ -39,7 +44,7 @@
     word-break: break-word;
   }
 
-  .toggle-button {
+  .truncated-text :global(.toggle-button) {
     background: none;
     border: none;
     color: #0066cc;
@@ -50,11 +55,11 @@
     white-space: nowrap;
   }
 
-  .toggle-button:hover {
+  .truncated-text :global(.toggle-button:hover) {
     color: #004499;
   }
 
-  .toggle-button:focus {
+  .truncated-text :global(.toggle-button:focus) {
     outline: 2px solid #0066cc;
     outline-offset: 2px;
   }

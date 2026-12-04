@@ -1,94 +1,137 @@
-import { createSignal, createEffect, createMemo, Show } from 'solid-js';
-import type { MockProductViewModel } from 'shared-types';
-import { allColumns, getColumnConfig, getColumnDataType } from 'shared-types';
-import { productService } from '../services/productService';
-import DataTable from '../components/shared/DataTable';
+import { createSignal, createMemo, Match, Show, Suspense, Switch } from 'solid-js';
+import { createAsync, useIsRouting, useLocation, useNavigate } from '@solidjs/router';
+import type { ListQuery, MockProductViewModel } from 'shared-types';
+import {
+  allColumns,
+  filterValuesEqual,
+  getColumnConfig,
+  getColumnDataType,
+  listQuerySearch,
+  parseListQuery,
+  rememberedExpanded,
+  rememberExpanded,
+} from 'shared-types';
+import { productService, type ProductsResponse } from '../services/productService';
 import CellRenderer from '../components/table/CellRenderer';
-import { TextSearch, RangeSlider, MultiSelect } from '../components/filters';
+import { Button, DataTable, TextSearch, RangeSlider, MultiSelect } from '../components/controls';
+import { createFilterStore } from '../components/filters/filterStore';
+import type { FilterValue, RangeFilter } from '../components/filters/filterStore';
 import './ProductList.css';
 
-export default function ProductList() {
-  const [products, setProducts] = createSignal<MockProductViewModel[] | undefined>(undefined);
-  const [productsState, setProductsState] = createSignal<'initial' | 'loading' | 'error' | 'loaded'>('initial');
-  const [currentPage, setCurrentPage] = createSignal(0);
-  const [pageSize, setPageSize] = createSignal(50);
-  const [totalProducts, setTotalProducts] = createSignal(0);
-  const [error, setError] = createSignal<Error | null>(null);
-  const [filterResetTrigger, setFilterResetTrigger] = createSignal(0);
-  const [filters, setFilters] = createSignal<Record<string, any>>({});
+type ProductsPage = ProductsResponse & { error?: string };
 
-  // Keep previous data during loading to prevent table destruction
-  const [previousProducts, setPreviousProducts] = createSignal<MockProductViewModel[] | undefined>(undefined);
+// Client-side filtering of the current page by the applied filters
+function applyFilters(products: MockProductViewModel[], filters: Record<string, FilterValue | undefined>): MockProductViewModel[] {
+  let result = products;
 
-  // Apply client-side filters
-  function applyFilters(productList: MockProductViewModel[]): MockProductViewModel[] {
-    const activeFilters = filters();
-    if (Object.keys(activeFilters).length === 0) {
-      return productList;
-    }
+  Object.entries(filters).forEach(([column, filterValue]) => {
+    if (!filterValue) return;
 
-    return productList.filter((product) => {
-      for (const [column, filterValue] of Object.entries(activeFilters)) {
-        if (!filterValue) continue;
+    result = result.filter((product) => {
+      const productValue = (product as Record<string, any>)[column];
 
-        const productValue = (product as Record<string, any>)[column];
-
-        // Text search
-        if (typeof filterValue === 'string') {
-          if (filterValue.length > 0) {
-            if (!productValue?.toString().toLowerCase().includes(filterValue.toLowerCase())) {
-              return false;
-            }
-          }
+      // Text search
+      if (typeof filterValue === 'string') {
+        return productValue?.toString().toLowerCase().includes(filterValue.toLowerCase());
+      }
+      // Range filter
+      if (typeof filterValue === 'object' && !Array.isArray(filterValue)) {
+        const numValue = Number(productValue);
+        if (filterValue.min !== undefined && numValue < filterValue.min) {
+          return false;
         }
-        // Range filter
-        else if (typeof filterValue === 'object' && filterValue !== null && ('min' in filterValue || 'max' in filterValue)) {
-          const rangeFilter = filterValue as { min?: number; max?: number };
-          const numValue = Number(productValue);
-          if (rangeFilter.min !== undefined && numValue < rangeFilter.min) {
-            return false;
-          }
-          if (rangeFilter.max !== undefined && numValue > rangeFilter.max) {
-            return false;
-          }
+        if (filterValue.max !== undefined && numValue > filterValue.max) {
+          return false;
         }
-        // Multi-select
-        else if (Array.isArray(filterValue)) {
-          if (filterValue.length > 0) {
-            // Handle boolean yes/no filters
-            if (typeof productValue === 'boolean') {
-              const boolStrings = filterValue.map((v: string) => {
-                if (v === 'Yes') return true;
-                if (v === 'No') return false;
-                return v;
-              });
-              if (!boolStrings.includes(productValue)) {
-                return false;
-              }
-            } else if (!filterValue.includes(productValue)) {
-              return false;
-            }
-          }
+        return true;
+      }
+      // Multi-select
+      if (Array.isArray(filterValue)) {
+        if (filterValue.length === 0) return true;
+        // Handle boolean yes/no filters
+        if (typeof productValue === 'boolean') {
+          const boolStrings = filterValue.map((v) => {
+            if (v === 'Yes') return true;
+            if (v === 'No') return false;
+            return v;
+          });
+          return boolStrings.includes(productValue);
         }
+        return filterValue.includes(productValue);
       }
       return true;
     });
-  }
-
-  // Computed values for display (use previous data during loading, then apply filters)
-  const baseProducts = createMemo(() => products() ?? previousProducts());
-  const displayProducts = createMemo(() => {
-    const base = baseProducts();
-    return base ? applyFilters(base) : undefined;
   });
 
-  // Column keys for the table
-  const columnKeys = allColumns.map(col => col.key);
+  return result;
+}
 
-  // Computed values
-  const totalPages = createMemo(() => Math.ceil(totalProducts() / pageSize()));
+const NO_RANGE: RangeFilter = {};
+const NO_SELECTION: string[] = [];
 
-  // Helper functions
+export default function ProductList() {
+  const location = useLocation();
+  const navigate = useNavigate();
+  // Paging and filtering are router navigations, which run in a transition (see productsData)
+  const isRouting = useIsRouting();
+
+  // Page, page size and applied filters live in the URL, so a reload, Back from a
+  // product, or a shared link shows the same list.
+  const query = createMemo(() => parseListQuery(location.search));
+  const search = createMemo(() => listQuerySearch(query()));
+  // Memos, so a filter change (same page and size) does not refetch the page
+  const currentPage = createMemo(() => query().page);
+  const pageSize = createMemo(() => query().pageSize);
+  const applied = () => query().filters;
+
+  // Page-scoped filter drafts; the filter controls are wired to them below
+  const filterStore = createFilterStore();
+
+  // Products whose description is expanded on this list view. Still open after a
+  // visit to a product; a new page or filter starts with none (see showList).
+  const [expandedCodes, setExpandedCodes] = createSignal<readonly string[]>(rememberedExpanded(search()));
+
+  // Shows another list view. Replaces the history entry, so paging and filtering
+  // don't stack up Back steps, and Back from a product returns here.
+  function showList(next: ListQuery) {
+    const nextSearch = listQuerySearch(next);
+    if (nextSearch === search()) return;
+    // A list view starts with nothing expanded
+    setExpandedCodes([]);
+    rememberExpanded(nextSearch, []);
+    navigate(`/list${nextSearch}`, { replace: true, scroll: false });
+  }
+
+  // Applying a filter returns to the first page
+  function applyFilter(column: string, value: FilterValue | undefined) {
+    // A commit that changes nothing (e.g. blur without an edit) is a no-op, like a native change event
+    if (filterValuesEqual(value, applied()[column])) return;
+    showList({ ...query(), page: 0, filters: { ...applied(), [column]: value } });
+  }
+
+  function setExpanded(code: string, expanded: boolean) {
+    const others = expandedCodes().filter((c) => c !== code);
+    const codes = expanded ? [...others, code] : others;
+    setExpandedCodes(codes);
+    rememberExpanded(search(), codes);
+  }
+
+  // Refetches whenever the URL's page or page size changes. No query()/preload: every page change
+  // is exactly one products request. Page changes are router navigations, which run in a
+  // transition, so the <Suspense> below keeps the current rows on screen while `isRouting()` shows the overlay.
+  // A failed request is returned as a value, so the memos below never throw.
+  const productsData = createAsync((): Promise<ProductsPage> =>
+    productService
+      .getProductsByCategory('all', currentPage() + 1, pageSize())
+      .catch((e): ProductsPage => ({ products: [], total: 0, error: e instanceof Error ? e.message : 'Failed to fetch products' }))
+  );
+
+  const products = () => productsData()?.products ?? [];
+  const totalPages = createMemo(() => Math.ceil((productsData()?.total ?? 0) / pageSize()));
+  const filteredProducts = createMemo(() => applyFilters(products(), applied()));
+
+  const columnKeys = allColumns.map((col) => col.key);
+
   function getColumnTitle(key: string): string {
     return getColumnConfig(key as keyof MockProductViewModel)?.label ?? key;
   }
@@ -97,167 +140,146 @@ export default function ProductList() {
     return getColumnConfig(key as keyof MockProductViewModel)?.unit;
   }
 
-  // Data fetching
-  async function loadProducts() {
-    try {
-      setProductsState('loading');
-      const result = await productService.getProductsByCategory('all', currentPage() + 1, pageSize());
-      setProducts(result.products);
-      setTotalProducts(result.total);
-      // Store as previous for next loading state
-      setPreviousProducts(result.products);
-      setProductsState('loaded');
-    } catch (e) {
-      setError(e instanceof Error ? e : new Error('An unknown error occurred'));
-      setProductsState('error');
-    }
-  }
-
-  // Track page/pageSize for refetching
-  let lastPage = -1;
-  let lastPageSize = -1;
-
-  createEffect(() => {
-    const page = currentPage();
-    const size = pageSize();
-    const pageChanged = page !== lastPage;
-    const pageSizeChanged = size !== lastPageSize;
-
-    if (pageChanged || pageSizeChanged) {
-      lastPage = page;
-      lastPageSize = size;
-      loadProducts();
-    }
-  });
-
-  function updateFilter(column: string, value: any) {
-    setFilters({ ...filters(), [column]: value });
-  }
-
   function resetFilters() {
-    setFilters({});
-    setFilterResetTrigger(filterResetTrigger() + 1);
+    filterStore.clear();
+    showList({ ...query(), page: 0, filters: {} });
   }
 
   function handlePageChange(newPage: number) {
-    setCurrentPage(newPage);
+    showList({ ...query(), page: newPage });
   }
 
+  // A new page size starts again from the first page
   function handlePageSizeChange(newSize: number) {
-    setPageSize(newSize);
-    setCurrentPage(0);
+    showList({ ...query(), page: 0, pageSize: newSize });
   }
 
   function renderHeader(column: string) {
     return <strong>{getColumnTitle(column)}</strong>;
   }
 
-  function renderFilter(column: string) {
-    const dataType = getColumnDataType(column as keyof MockProductViewModel);
+  // The filter controls are generic and controlled: the page feeds each one its column's draft
+  // (or applied value) and writes their changes back (draft on every change, apply on commit).
+  const draftOf = <T extends FilterValue>(column: string) =>
+    (filterStore.state.draft[column] ?? applied()[column]) as T | undefined;
 
-    if (dataType === 'progress-bar') {
-      return (
-        <RangeSlider
-          min={0}
-          max={100}
-          resetTrigger={filterResetTrigger()}
-          onValueChange={(v) => updateFilter(column, v)}
-        />
-      );
-    }
-    if (dataType === 'grade-badge') {
-      return (
-        <MultiSelect
-          options={['A', 'B', 'C', 'D', 'E', 'F']}
-          resetTrigger={filterResetTrigger()}
-          onValueChange={(v) => updateFilter(column, v)}
-        />
-      );
-    }
-    if (dataType === 'nova-dots') {
-      return (
-        <MultiSelect
-          options={['1', '2', '3', '4']}
-          resetTrigger={filterResetTrigger()}
-          onValueChange={(v) => updateFilter(column, v)}
-        />
-      );
-    }
-    if (dataType === 'boolean-yesno') {
-      return (
-        <MultiSelect
-          options={['Yes', 'No']}
-          resetTrigger={filterResetTrigger()}
-          onValueChange={(v) => updateFilter(column, v)}
-        />
-      );
-    }
-    if (dataType === 'large-counter') {
-      return (
-        <RangeSlider
-          resetTrigger={filterResetTrigger()}
-          onValueChange={(v) => updateFilter(column, v)}
-        />
-      );
-    }
-    if (dataType !== 'product-image') {
-      return (
-        <TextSearch
-          resetTrigger={filterResetTrigger()}
-          onValueChange={(v) => updateFilter(column, v)}
-        />
-      );
-    }
-    return null;
+  function renderTextSearch(column: string) {
+    return (
+      <TextSearch
+        value={draftOf<string>(column) ?? ''}
+        onValueChange={(v) => filterStore.setDraft(column, v)}
+        onCommit={() => applyFilter(column, draftOf(column))}
+      />
+    );
   }
 
-  function renderCell(value: any, column: string, row: Record<string, any>) {
+  function renderRangeSlider(column: string, min?: number, max?: number) {
+    return (
+      <RangeSlider
+        value={draftOf<RangeFilter>(column) ?? NO_RANGE}
+        min={min}
+        max={max}
+        onValueChange={(v) => filterStore.setDraft(column, v)}
+        onCommit={() => applyFilter(column, draftOf(column))}
+      />
+    );
+  }
+
+  function renderMultiSelect(column: string, options: string[]) {
+    // Every toggle updates the selection and applies it immediately
+    return (
+      <MultiSelect
+        options={options}
+        value={draftOf<string[]>(column) ?? NO_SELECTION}
+        onValueChange={(v) => {
+          filterStore.setDraft(column, v);
+          applyFilter(column, v);
+        }}
+      />
+    );
+  }
+
+  function renderFilter(column: string) {
+    switch (getColumnDataType(column as keyof MockProductViewModel)) {
+      case 'progress-bar':
+        return renderRangeSlider(column, 0, 100);
+      case 'grade-badge':
+        return renderMultiSelect(column, ['A', 'B', 'C', 'D', 'F']);
+      case 'nova-dots':
+        return renderMultiSelect(column, ['1', '2', '3', '4']);
+      case 'large-counter':
+        return renderRangeSlider(column);
+      case 'boolean-yesno':
+        return renderMultiSelect(column, ['Yes', 'No']);
+      case 'product-image':
+        return null;
+      default:
+        return renderTextSearch(column);
+    }
+  }
+
+  // value/row are accessors: the DataTable calls this once per cell, and the JSX props
+  // below compile to getters, so new records flow into this CellRenderer instance.
+  function renderCell(value: () => any, column: string, row: () => Record<string, any>) {
     const dataType = getColumnDataType(column as keyof MockProductViewModel);
     const unit = getColumnUnit(column);
-    return <CellRenderer value={value} dataType={dataType} column={column} row={row} unit={unit} />;
+    return (
+      <CellRenderer
+        value={value()}
+        dataType={dataType}
+        column={column}
+        row={row()}
+        unit={unit}
+        expanded={expandedCodes().includes(row().code)}
+        onExpandedChange={(expanded) => setExpanded(row().code, expanded)}
+      />
+    );
   }
 
   return (
     <div class="product-list-container">
       <div class="page-header-row">
         <h1>Products</h1>
-        <button class="reset-button" onClick={resetFilters} type="button">
+        <Button class="reset-button" onClick={resetFilters}>
           Reset Filters
-        </button>
+        </Button>
       </div>
 
-      <div class="table-area">
-        <Show when={productsState() === 'loading'}>
-          <div class="loading-overlay">
-            <span class="loading-indicator">⏳ Loading...</span>
-          </div>
+      {/* First load: nothing to show yet */}
+      <Suspense fallback={<div class="loading-indicator">Loading products...</div>}>
+        {/* Reading productsData() here, inside <Suspense>, is what lets the page-change transition hold */}
+        <Show when={productsData()}>
+          <Switch fallback={<p>No products found.</p>}>
+            <Match when={productsData()?.error}>
+              <p>Error loading products: {productsData()?.error}</p>
+            </Match>
+            <Match when={products().length > 0}>
+              <div class="table-area">
+                {/* Page change in progress: the previous rows stay mounted (transition) under this overlay */}
+                <Show when={isRouting()}>
+                  <div class="loading-overlay">
+                    <div class="loading-indicator">Loading...</div>
+                  </div>
+                </Show>
+                <DataTable
+                  columns={columnKeys}
+                  value={filteredProducts()}
+                  totalPages={totalPages()}
+                  page={currentPage()}
+                  pageSize={pageSize()}
+                  pageSizes={[10, 25, 50]}
+                  showFilterRow
+                  onPageChange={handlePageChange}
+                  onPageSizeChange={handlePageSizeChange}
+                  renderHeader={renderHeader}
+                  renderFilter={renderFilter}
+                  renderCell={renderCell}
+                />
+              </div>
+            </Match>
+          </Switch>
         </Show>
-
-        <Show when={displayProducts()?.length}>
-          <DataTable
-            columns={columnKeys}
-            value={displayProducts()!}
-            totalPages={totalPages()}
-            page={currentPage()}
-            pageSize={pageSize()}
-            showFilterRow={true}
-            trackBy="code"
-            onPageChange={handlePageChange}
-            onPageSizeChange={handlePageSizeChange}
-            renderHeader={renderHeader}
-            renderFilter={renderFilter}
-            renderCell={renderCell}
-          />
-        </Show>
-
-        <Show when={productsState() === 'error'}>
-          <p class="error-message">Error loading products: {error()?.message ?? 'Unknown'}</p>
-        </Show>
-
-        <Show when={productsState() !== 'loading' && !displayProducts()?.length}>
-          <p>No products found.</p>
-        </Show>
-      </div>
+      </Suspense>
     </div>
   );
 }

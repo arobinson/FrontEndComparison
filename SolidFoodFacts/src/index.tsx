@@ -3,7 +3,7 @@ import { render } from 'solid-js/web';
 import { Router } from '@solidjs/router';
 import './index.css';
 import App from './App';
-import FrameworkHeader from './components/shared/FrameworkHeader';
+import FrameworkHeader from './components/layout/FrameworkHeader';
 
 // Get base from Vite's BASE_URL (set via vite config's `base` option)
 // Remove trailing slash for @solidjs/router compatibility
@@ -15,7 +15,8 @@ render(
   () => (
     <>
       <FrameworkHeader />
-      <Router base={base}>
+      {/* preload={false}: no route/data preloading on link hover or touch */}
+      <Router base={base} preload={false}>
         <App />
       </Router>
     </>

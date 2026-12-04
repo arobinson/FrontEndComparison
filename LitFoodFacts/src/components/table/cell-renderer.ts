@@ -5,11 +5,11 @@ import '../display/index.js';
 
 @customElement('cell-renderer')
 export class CellRenderer extends LitElement {
-  @property({ type: Object }) value: unknown = null;
-  @property({ type: String }) dataType: ColumnDataType = 'simple-text';
-  @property({ type: String }) column = '';
-  @property({ type: Object }) row: Record<string, unknown> = {};
-  @property({ type: String }) unit?: string;
+  @property({ attribute: false }) value: unknown = null;
+  @property() dataType: ColumnDataType = 'simple-text';
+  @property() unit?: string;
+  /** Whether a truncated-text cell shows its full text (owned by the page; changes bubble up as `expanded-change`) */
+  @property({ type: Boolean }) expanded = false;
 
   // Disable shadow DOM to allow parent styles to cascade
   createRenderRoot() {
@@ -33,7 +33,7 @@ export class CellRenderer extends LitElement {
       case 'product-image':
         return html`<product-image .value=${this.value}></product-image>`;
       case 'decimal-units':
-        return html`<decimal-units .value=${this.value} .unit=${this.unit}></decimal-units>`;
+        return html`<decimal-units .value=${this.value} .unit=${this.unit ?? ''}></decimal-units>`;
       case 'color-pill':
         return html`<color-pill .value=${this.value}></color-pill>`;
       case 'relative-date':
@@ -43,7 +43,7 @@ export class CellRenderer extends LitElement {
       case 'absolute-date':
         return html`<absolute-date .value=${this.value}></absolute-date>`;
       case 'truncated-text':
-        return html`<truncated-text .value=${this.value}></truncated-text>`;
+        return html`<truncated-text .value=${this.value} .expanded=${this.expanded}></truncated-text>`;
       case 'star-rating':
         return html`<star-rating .value=${this.value}></star-rating>`;
       default:

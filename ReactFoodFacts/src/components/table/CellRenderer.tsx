@@ -1,4 +1,3 @@
-import { memo } from 'react';
 import type { ColumnConfig } from '../../config/columnConfig';
 import {
   TruncatedText,
@@ -20,9 +19,12 @@ import {
 interface CellRendererProps {
   column: ColumnConfig;
   row: Record<string, any>;
+  /** Whether a truncated-text cell shows its full text (owned by the page) */
+  expanded: boolean;
+  onExpandedChange: (expanded: boolean) => void;
 }
 
-export const CellRenderer = memo(({ column, row }: CellRendererProps) => {
+export function CellRenderer({ column, row, expanded, onExpandedChange }: CellRendererProps) {
   const value = row[column.key];
 
   let cell;
@@ -31,7 +33,7 @@ export const CellRenderer = memo(({ column, row }: CellRendererProps) => {
   } else if (column.type === 'simple-text') {
     cell = value ?? '';
   } else if (column.type === 'truncated-text') {
-    cell = <TruncatedText value={value} />;
+    cell = <TruncatedText value={value} expanded={expanded} onExpandedChange={onExpandedChange} />;
   } else if (column.type === 'progress-bar') {
     cell = <ProgressBar value={value ?? 0} />;
   } else if (column.type === 'grade-badge') {
@@ -40,7 +42,7 @@ export const CellRenderer = memo(({ column, row }: CellRendererProps) => {
     cell = <NovaDots rating={value} />;
   } else if (column.type === 'large-counter') {
     cell = <LargeCounter value={value} />;
-  } else if (column.type === 'decimal-units' && column.unit) {
+  } else if (column.type === 'decimal-units') {
     cell = <DecimalUnits value={value} unit={column.unit} />;
   } else if (column.type === 'absolute-date') {
     cell = <AbsoluteDate value={value} />;
@@ -61,6 +63,4 @@ export const CellRenderer = memo(({ column, row }: CellRendererProps) => {
   }
 
   return cell;
-});
-
-CellRenderer.displayName = 'CellRenderer';
+}

@@ -35,6 +35,32 @@ export const allFrameworks: FrameworkConfig[] = [
     baseUrl: 'http://localhost:8888/lit',
     buildCommand: 'pnpm run build:perf',
     buildOutputDir: join(process.cwd(), '../perf-dist/lit')
+  },
+  {
+    name: 'Vue',
+    baseUrl: 'http://localhost:8888/vue',
+    buildCommand: 'pnpm run build:perf',
+    buildOutputDir: join(process.cwd(), '../perf-dist/vue')
+  },
+  {
+    name: 'Preact',
+    baseUrl: 'http://localhost:8888/preact',
+    buildCommand: 'pnpm run build:perf',
+    buildOutputDir: join(process.cwd(), '../perf-dist/preact')
+  },
+  {
+    // PREVIEW, NOT RANKED: Vue 3.6 RC Vapor Mode (exact version in VueVaporFoodFacts/package.json)
+    name: 'VueVapor',
+    baseUrl: 'http://localhost:8888/vue-vapor',
+    buildCommand: 'pnpm run build:perf',
+    buildOutputDir: join(process.cwd(), '../perf-dist/vue-vapor')
+  },
+  {
+    // PREVIEW, NOT RANKED: Solid 2.0 RC (exact versions in Solid2FoodFacts/package.json)
+    name: 'Solid2',
+    baseUrl: 'http://localhost:8888/solid-2',
+    buildCommand: 'pnpm run build:perf',
+    buildOutputDir: join(process.cwd(), '../perf-dist/solid-2')
   }
 ];
 
@@ -58,5 +84,10 @@ export const defaultTestConfig = {
   discardOutliers: false,
   outputDir: join(process.cwd(), 'results'),
   viewportWidth: 1920,
-  viewportHeight: 1080
+  viewportHeight: 1080,
+  // Measurement protocol (see test-runner.ts runAllFrameworks)
+  warmupRounds: 1,
+  seed: 1,
+  cpuThresholdPct: 25,
+  cpuMaxWaitMs: 120_000
 } as const;

@@ -1,66 +1,69 @@
 <div class="product-list-container">
   <div class="page-header-row">
     <h1>Products</h1>
-    <button class="reset-button" (click)="resetFilters()" type="button">
-      Reset Filters
-    </button>
+    <aff-button extraClass="reset-button" (clicked)="resetFilters()">Reset Filters</aff-button>
   </div>
 
-  <div class="table-area">
-    @if (isLoading()) {
-      <div class="loading-overlay">
-        <div class="loading-indicator">⏳ Loading...</div>
-      </div>
-    }
-    @if (hasData()) {
+  @if (isError()) {
+    <p>Error loading products: {{ productsResource.error() }}</p>
+  } @else if (hasData()) {
+    <div class="table-area">
+      @if (isLoading()) {
+        <div class="loading-overlay">
+          <div class="loading-indicator">Loading...</div>
+        </div>
+      }
       <aff-data-table
       [columns]="columns"
-      [value]="currentPageData()"
+      [value]="filteredData()"
       [totalPages]="totalPages()"
-      [(page)]="currentPage"
-      [(pageSize)]="pageSize"
-      [pageSizes]="[10, 25, 50]"
-      [renderFilter]="true"
+      [page]="currentPage()"
+      (pageChange)="goToPage($event)"
+      [pageSize]="pageSize()"
+      (pageSizeChange)="setPageSize($event)"
+      renderFilter
     >
       <ng-template #header let-column>
-        <strong>{{ getColumnTitle(column) }}</strong>
+        <strong>{{ columnTitles[column] }}</strong>
       </ng-template>
 
       <ng-template #filter let-column>
-        @switch (getColumnDataType(column)) {
+        @switch (columnTypes[column]) {
           @case ("progress-bar") {
             <aff-range-slider
-              [min]="0"
-              [max]="100"
-              [resetTrigger]="filterResetTrigger()"
-              (valueChange)="updateFilter(column, $event)"
+              [value]="rangeDrafts()[column] ?? {}"
+              (valueChange)="setDraft(column, $event)"
+              (commit)="applyFilter(column)"
+              min="0"
+              max="100"
             />
           }
           @case ("grade-badge") {
             <aff-multi-select
-              [options]="['A', 'B', 'C', 'D', 'F']"
-              [resetTrigger]="filterResetTrigger()"
-              (valueChange)="updateFilter(column, $event)"
+              [value]="multiDrafts()[column] ?? []"
+              (valueChange)="setAndApply(column, $event)"
+              [options]="gradeOptions"
             />
           }
           @case ("nova-dots") {
             <aff-multi-select
-              [options]="['1', '2', '3', '4']"
-              [resetTrigger]="filterResetTrigger()"
-              (valueChange)="updateFilter(column, $event)"
+              [value]="multiDrafts()[column] ?? []"
+              (valueChange)="setAndApply(column, $event)"
+              [options]="novaOptions"
             />
           }
           @case ("large-counter") {
             <aff-range-slider
-              [resetTrigger]="filterResetTrigger()"
-              (valueChange)="updateFilter(column, $event)"
+              [value]="rangeDrafts()[column] ?? {}"
+              (valueChange)="setDraft(column, $event)"
+              (commit)="applyFilter(column)"
             />
           }
           @case ("boolean-yesno") {
             <aff-multi-select
-              [options]="['Yes', 'No']"
-              [resetTrigger]="filterResetTrigger()"
-              (valueChange)="updateFilter(column, $event)"
+              [value]="multiDrafts()[column] ?? []"
+              (valueChange)="setAndApply(column, $event)"
+              [options]="yesNoOptions"
             />
           }
           @case ("product-image") {
@@ -68,64 +71,27 @@
           }
           @default {
             <aff-text-search
-              [resetTrigger]="filterResetTrigger()"
-              (valueChange)="updateFilter(column, $event)"
+              [value]="textDrafts()[column] ?? ''"
+              (valueChange)="setDraft(column, $event)"
+              (commit)="applyFilter(column)"
             />
           }
         }
       </ng-template>
 
-      <ng-template #data let-value let-column="column" let-row="row">
-        @switch (getColumnDataType(column)) {
-          @case ("product-link") {
-            <aff-product-link [value]="value" />
-          }
-          @case ("progress-bar") {
-            <aff-progress-bar [value]="value" />
-          }
-          @case ("grade-badge") {
-            <aff-grade-badge [value]="value" />
-          }
-          @case ("nova-dots") {
-            <aff-nova-dots [value]="value" />
-          }
-          @case ("truncated-text") {
-            <aff-truncated-text [value]="value" />
-          }
-          @case ("large-counter") {
-            <aff-large-counter [value]="value" />
-          }
-          @case ("boolean-yesno") {
-            <aff-boolean-yesno [value]="value" />
-          }
-          @case ("product-image") {
-            <aff-product-image [value]="value" />
-          }
-          @case ("decimal-units") {
-            <aff-decimal-units [value]="value" [unit]="getColumnUnit(column)" />
-          }
-          @case ("absolute-date") {
-            <aff-absolute-date [value]="value" />
-          }
-          @case ("relative-date") {
-            <aff-relative-date [value]="value" />
-          }
-          @case ("time-format") {
-            <aff-time-format [value]="value" />
-          }
-          @case ("color-pill") {
-            <aff-color-pill [value]="value" />
-          }
-          @default {
-            {{ value || "" }}
-          }
-        }
+      <ng-template #data let-column="column" let-row="row">
+        <aff-cell-renderer
+          [column]="column"
+          [row]="row"
+          [expanded]="expandedCodes().includes(row.code)"
+          (expandedChange)="setExpanded(row.code, $event)"
+        />
       </ng-template>
-    </aff-data-table>
-    } @else if (isError()) {
-      <p>Error loading products: {{ productsResource.error() }}</p>
-    } @else if (!isLoading()) {
-      <p>No products found.</p>
-    }
-  </div>
+      </aff-data-table>
+    </div>
+  } @else if (isLoading()) {
+    <div class="loading-indicator">Loading products...</div>
+  } @else {
+    <p>No products found.</p>
+  }
 </div>

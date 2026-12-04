@@ -1,24 +1,25 @@
-import { memo, useState, useCallback } from 'react';
+import { Button } from '../controls/Button';
 import './TruncatedText.css';
 
 interface TruncatedTextProps {
   value: string | null | undefined;
   maxLength?: number;
+  /** Controlled: the parent owns the expanded state */
+  expanded: boolean;
+  onExpandedChange: (expanded: boolean) => void;
 }
 
-export const TruncatedText = memo(({ value, maxLength = 50 }: TruncatedTextProps) => {
-  const [isExpanded, setIsExpanded] = useState(false);
-
-  const toggleExpanded = useCallback(() => {
-    setIsExpanded((prev) => !prev);
-  }, []);
+export function TruncatedText({ value, maxLength = 50, expanded, onExpandedChange }: TruncatedTextProps) {
+  const toggleExpanded = () => {
+    onExpandedChange(!expanded);
+  };
 
   const shouldTruncate = value ? value.length > maxLength : false;
 
   let displayValue: string;
   if (!value) {
     displayValue = '';
-  } else if (shouldTruncate && !isExpanded) {
+  } else if (shouldTruncate && !expanded) {
     displayValue = value.substring(0, maxLength - 3) + '...';
   } else {
     displayValue = value;
@@ -28,12 +29,10 @@ export const TruncatedText = memo(({ value, maxLength = 50 }: TruncatedTextProps
     <div className="truncated-text">
       <span className="text-content">{displayValue}</span>
       {shouldTruncate && (
-        <button onClick={toggleExpanded} className="toggle-button" type="button">
-          {isExpanded ? 'Show less' : 'Show more'}
-        </button>
+        <Button variant="tertiary" size="sm" className="toggle-button" onClick={toggleExpanded}>
+          {expanded ? 'Show less' : 'Show more'}
+        </Button>
       )}
     </div>
   );
-});
-
-TruncatedText.displayName = 'TruncatedText';
+}

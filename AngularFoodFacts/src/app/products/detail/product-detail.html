@@ -1,24 +1,10 @@
 <div class="product-detail-container">
   <div class="navigation-bar">
-    <button (click)="navigateToList()" class="back-button">
-      ← Back to List
-    </button>
+    <aff-button extraClass="back-button" (clicked)="navigateToList()">← Back to List</aff-button>
     <div class="product-navigation">
-      <aff-button
-        [disabled]="!hasPrevious()"
-        (clicked)="navigateToPrevious()"
-        size="sm"
-      >
-        ← Previous
-      </aff-button>
+      <aff-button extraClass="nav-button" [disabled]="!hasPrevious()" (clicked)="navigateToPrevious()">← Previous</aff-button>
       <span class="position-info">{{ positionInfo() }}</span>
-      <aff-button
-        [disabled]="!hasNext()"
-        (clicked)="navigateToNext()"
-        size="sm"
-      >
-        Next →
-      </aff-button>
+      <aff-button extraClass="nav-button" [disabled]="!hasNext()" (clicked)="navigateToNext()">Next →</aff-button>
     </div>
   </div>
 
@@ -48,7 +34,7 @@
               <div class="main-image">
                 <aff-product-image
                   [value]="product.imageUrl"
-                  [size]="'large'"
+                  size="large"
                 />
               </div>
             </div>
@@ -70,7 +56,7 @@
               @if (product.description) {
                 <dt>Description</dt>
                 <dd>
-                  <aff-truncated-text [value]="product.description" />
+                  <aff-truncated-text [value]="product.description" [(expanded)]="descriptionExpanded" />
                 </dd>
               }
 
@@ -109,7 +95,7 @@
               @if (product.weightKg) {
                 <dt>Weight</dt>
                 <dd>
-                  <aff-decimal-units [value]="product.weightKg" [unit]="'kg'" />
+                  <aff-decimal-units [value]="product.weightKg" unit="kg" />
                 </dd>
               }
 
@@ -238,7 +224,7 @@
                 @if (product.taxRate !== undefined) {
                   <dt>Tax Rate</dt>
                   <dd>
-                    <aff-decimal-units [value]="product.taxRate" [unit]="'%'" />
+                    <aff-decimal-units [value]="product.taxRate" unit="%" />
                   </dd>
                 }
 
@@ -247,7 +233,7 @@
                   <dd>
                     <aff-decimal-units
                       [value]="product.discountPercent"
-                      [unit]="'%'"
+                      unit="%"
                     />
                   </dd>
                 }
@@ -422,7 +408,7 @@
                   <dd>
                     <aff-decimal-units
                       [value]="product.warrantyMonths"
-                      [unit]="'months'"
+                      unit="months"
                     />
                   </dd>
                 }
@@ -455,7 +441,7 @@
                   <dd>
                     <aff-decimal-units
                       [value]="product.flightDurationHours"
-                      [unit]="'hours'"
+                      unit="hours"
                     />
                   </dd>
                 }
@@ -464,12 +450,15 @@
           }
         </div>
       </div>
-    }
-    @if (isError()) {
+    } @else if (isLoading()) {
+      <div class="loading-state">
+        <p>Loading product...</p>
+      </div>
+    } @else if (isError()) {
       <div class="error-state">
         <p>Error loading product: {{ productResource.error() }}</p>
       </div>
-    } @else if (!isLoading() && !product()) {
+    } @else {
       <div class="not-found-state">
         <p>Product not found.</p>
       </div>

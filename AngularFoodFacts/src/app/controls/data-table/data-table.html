@@ -1,0 +1,112 @@
+<div class="data-table-container">
+  @if (hasData()) {
+    @let header = headerTemplate();
+    @let data = dataTemplate();
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead class="table-header">
+          <tr class="header-row">
+            @for (column of columns(); track column) {
+              <th class="header-cell" scope="col">
+                @if (header) {
+                  <ng-container
+                    *ngTemplateOutlet="
+                      header;
+                      context: { $implicit: column, column: column }
+                    "
+                  ></ng-container>
+                } @else {
+                  {{ column }}
+                }
+              </th>
+            }
+          </tr>
+
+          @if (renderFilter()) {
+            @let filter = filterTemplate();
+            <tr class="filter-row">
+              @for (column of columns(); track column) {
+                <th class="filter-cell" scope="col">
+                  @if (filter) {
+                    <ng-container
+                      *ngTemplateOutlet="
+                        filter;
+                        context: { $implicit: column, column: column }
+                      "
+                    ></ng-container>
+                  }
+                </th>
+              }
+            </tr>
+          }
+        </thead>
+
+        <tbody class="table-body">
+          <!-- Rows are reused by position, not keyed: a page change replaces every record, so updating the existing rows is cheaper than unmounting and remounting all of them. -->
+          @for (row of value(); track $index) {
+            <tr class="data-row">
+              @for (column of columns(); track column) {
+                <td class="data-cell">
+                  @if (data) {
+                    <ng-container
+                      *ngTemplateOutlet="
+                        data;
+                        context: {
+                          $implicit: row[column],
+                          column: column,
+                          row: row,
+                          value: row[column],
+                        }
+                      "
+                    ></ng-container>
+                  } @else {
+                    {{ row[column] }}
+                  }
+                </td>
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-paginator">
+      <div class="page-size-selector">
+        <label for="pageSize">Items per page:</label>
+        <select
+          id="pageSize"
+          [attr.class]="isValidPageSize() ? '' : 'error'"
+          (change)="onPageSizeChange(+$any($event.target).value)"
+        >
+          @for (size of pageSizes(); track size) {
+            <option [value]="size" [selected]="size === pageSize()">{{ size }}</option>
+          }
+        </select>
+        @if (!isValidPageSize()) {
+          <span class="error-message">Invalid page size: {{ pageSize() }}</span>
+        }
+      </div>
+
+      <div class="pagination-controls">
+        <aff-button [disabled]="page() === 0" (clicked)="onFirstPage()" size="sm">First</aff-button>
+
+        <aff-button [disabled]="page() === 0" (clicked)="onPreviousPage()" size="sm">Previous</aff-button>
+
+        <span class="page-info">Page {{ page() + 1 }} of {{ totalPages() }}</span>
+
+        <aff-button [disabled]="page() >= totalPages() - 1" (clicked)="onNextPage()" size="sm">Next</aff-button>
+
+        <aff-button [disabled]="page() >= totalPages() - 1" (clicked)="onLastPage()" size="sm">Last</aff-button>
+      </div>
+    </div>
+  } @else {
+    @let empty = emptyTemplate();
+    <div class="empty-state">
+      @if (empty) {
+        <ng-container *ngTemplateOutlet="empty"></ng-container>
+      } @else {
+        <p class="empty-text">{{ emptyText() }}</p>
+      }
+    </div>
+  }
+</div>

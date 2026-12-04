@@ -20,7 +20,7 @@
     currencyCode?: string;
   } = $props();
 
-  let formattedValue = $derived(() => {
+  let formattedValue = $derived.by(() => {
     if (value === null || value === undefined || value === '') {
       return '';
     }
@@ -64,12 +64,7 @@
   });
 </script>
 
-<span class="decimal-units">
-  {formattedValue()}
-  {#if unit}
-    <span class="unit">{unit}</span>
-  {/if}
-</span>
+<span class="decimal-units">{formattedValue}{#if unit}<span class="unit">{unit}</span>{/if}</span>
 
 <style>
   .decimal-units {

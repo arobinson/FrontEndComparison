@@ -1,67 +1,86 @@
-import { Component, inject, signal, computed, effect } from '@angular/core';
+import {
+  Component,
+  inject,
+  signal,
+  computed,
+  linkedSignal,
+  Signal,
+} from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, Router } from '@angular/router';
 
-import { RouterModule } from '@angular/router';
-import { allColumns, ColumnConfig, getColumnConfig } from 'shared-types';
+import {
+  allColumns,
+  filterValuesEqual,
+  listQuerySearch,
+  parseListQuery,
+  rememberedExpanded,
+  rememberExpanded,
+  type ListQuery,
+} from 'shared-types';
 import { FoodFacts, ProductViewModel } from '../food-facts';
-import { DataTable } from '../../shared/data-table/data-table';
-import { ProductLink } from '../../shared/product-link/product-link';
-import { ProgressBar } from '../../shared/progress-bar/progress-bar';
-import { GradeBadge } from '../../shared/grade-badge/grade-badge';
-import { NovaDots } from '../../shared/nova-dots/nova-dots';
-import { TruncatedText } from '../../shared/truncated-text/truncated-text';
-import { LargeCounter } from '../../shared/large-counter/large-counter';
-import { BooleanYesno } from '../../shared/boolean-yesno/boolean-yesno';
-import { ProductImage } from '../../shared/product-image/product-image';
-import { DecimalUnits } from '../../shared/decimal-units/decimal-units';
-import { AbsoluteDate } from '../../shared/absolute-date/absolute-date';
-import { RelativeDate } from '../../shared/relative-date/relative-date';
-import { TimeFormat } from '../../shared/time-format/time-format';
-import { ColorPill } from '../../shared/color-pill/color-pill';
-import { TextSearch } from '../../shared/filters/text-search/text-search';
-import { RangeSlider } from '../../shared/filters/range-slider/range-slider';
-import { MultiSelect } from '../../shared/filters/multi-select/multi-select';
+import { DataTable } from '../../controls/data-table/data-table';
+import { CellRenderer } from '../../table/cell-renderer/cell-renderer';
+import { AffButton } from '../../controls/aff-button/aff-button';
+import { TextSearch } from '../../controls/text-search/text-search';
+import {
+  RangeSlider,
+  RangeValue,
+} from '../../controls/range-slider/range-slider';
+import { MultiSelect } from '../../controls/multi-select/multi-select';
+import {
+  FilterMap,
+  FilterStore,
+  FilterValue,
+} from '../../filters/filter-store';
+
+interface ProductPage {
+  products: ProductViewModel[];
+  total: number;
+}
 
 @Component({
   selector: 'aff-product-list',
   imports: [
-    RouterModule,
+    AffButton,
     DataTable,
-    ProductLink,
-    ProgressBar,
-    GradeBadge,
-    NovaDots,
-    TruncatedText,
-    LargeCounter,
-    BooleanYesno,
-    ProductImage,
-    DecimalUnits,
-    AbsoluteDate,
-    RelativeDate,
-    TimeFormat,
-    ColorPill,
+    CellRenderer,
     TextSearch,
     RangeSlider,
-    MultiSelect
-],
+    MultiSelect,
+  ],
   templateUrl: './product-list.html',
   styleUrl: './product-list.css',
+  providers: [FilterStore],
 })
 export class ProductList {
   readonly #foodFacts = inject(FoodFacts);
+  readonly #filters = inject(FilterStore);
+  readonly #router = inject(Router);
 
   readonly category = signal('all');
 
-  // #region Pagination State
+  // #region URL State
 
   /**
-   * Current page for pagination (0-based for UI, 1-based for API)
+   * Page, page size and applied filters live in the URL, so a reload, Back from
+   * a product, or a shared link shows the same list.
    */
-  readonly currentPage = signal(0);
+  readonly #queryParams = toSignal(inject(ActivatedRoute).queryParams, {
+    requireSync: true,
+  });
 
-  /**
-   * Items per page
-   */
-  readonly pageSize = signal(50);
+  readonly query = computed(() =>
+    parseListQuery(new URLSearchParams(this.#queryParams())),
+  );
+
+  /** The URL query string of the list view being shown */
+  readonly #search = computed(() => listQuerySearch(this.query()));
+
+  /** Current page (0-based for UI, 1-based for API and URL) */
+  readonly currentPage = computed(() => this.query().page);
+  readonly pageSize = computed(() => this.query().pageSize);
+  readonly applied = computed(() => this.query().filters);
 
   /**
    * API page (1-based) computed from currentPage (0-based)
@@ -75,22 +94,27 @@ export class ProductList {
   );
 
   /**
-   * Previous data to show while loading new page
+   * Shows another list view. Replaces the history entry, so paging and filtering
+   * don't stack up Back steps, and Back from a product returns here.
    */
-  readonly previousData = signal<{
-    products: ProductViewModel[];
-    total: number;
-  } | null>(null);
+  #showList(query: ListQuery): void {
+    const search = listQuerySearch(query);
+    if (search === this.#search()) {
+      return;
+    }
+    // A list view starts with nothing expanded
+    this.expandedCodes.set([]);
+    rememberExpanded(search, []);
+    this.#router.navigateByUrl(`/list${search}`, { replaceUrl: true });
+  }
 
-  constructor() {
-    // Update previousData whenever we get new resolved data
-    effect(() => {
-      const status = this.productsResource.status();
-      const value = this.productsResource.value();
-      if (status === 'resolved' && value) {
-        this.previousData.set(value);
-      }
-    });
+  goToPage(page: number) {
+    this.#showList({ ...this.query(), page });
+  }
+
+  /** A new page size starts again from the first page */
+  setPageSize(pageSize: number) {
+    this.#showList({ ...this.query(), page: 0, pageSize });
   }
 
   // #endregion
@@ -98,85 +122,121 @@ export class ProductList {
   // #region Column Configuration (from shared-types)
 
   /**
-   * Column configuration from shared-types
-   */
-  readonly columnConfig: ColumnConfig[] = allColumns;
-
-  /**
    * Column keys for the data table
    */
   readonly columns = allColumns.map((col) => col.key);
 
   /**
-   * Get data type for a specific column
+   * Static per-column lookups (column config never changes), read as plain
+   * properties in the template instead of method calls on every check
    */
-  getColumnDataType(column: string): string {
-    return getColumnConfig(column as keyof ProductViewModel)?.type ?? 'simple-text';
-  }
+  readonly columnTypes: Record<string, string> = Object.fromEntries(
+    allColumns.map((col) => [col.key, col.type]),
+  );
+  readonly columnTitles: Record<string, string> = Object.fromEntries(
+    allColumns.map((col) => [col.key, col.label]),
+  );
 
-  /**
-   * Get label for a specific column
-   */
-  getColumnTitle(column: string): string {
-    return getColumnConfig(column as keyof ProductViewModel)?.label ?? column;
-  }
-
-  /**
-   * Get unit for a specific column (for decimal-units type)
-   */
-  getColumnUnit(column: string): string {
-    return getColumnConfig(column as keyof ProductViewModel)?.unit ?? '';
-  }
+  // Filter option lists
+  readonly gradeOptions = ['A', 'B', 'C', 'D', 'F'];
+  readonly novaOptions = ['1', '2', '3', '4'];
+  readonly yesNoOptions = ['Yes', 'No'];
 
   // #endregion
 
   // #region Filter State
 
-  readonly filters = signal<Record<string, any>>({});
-  readonly filterResetTrigger = signal(0);
-
   /**
-   * Update filter for a specific column
+   * What each filter control shows: its draft while being edited, otherwise the
+   * applied value from the URL. One signal, viewed with the value type of each
+   * control (a column only ever holds one type), so the template reads a signal
+   * rather than calling a method per cell.
    */
-  updateFilter(column: string, value: any) {
-    this.filters.update((current) => ({
-      ...current,
-      [column]: value,
-    }));
-    this.currentPage.set(0); // Reset to first page when filtering
+  readonly #shown = computed<FilterMap>(() => ({
+    ...this.applied(),
+    ...this.#filters.drafts(),
+  }));
+
+  readonly textDrafts = this.#shown as Signal<
+    Record<string, string | undefined>
+  >;
+  readonly rangeDrafts = this.#shown as Signal<
+    Record<string, RangeValue | undefined>
+  >;
+  readonly multiDrafts = this.#shown as Signal<
+    Record<string, string[] | undefined>
+  >;
+
+  setDraft(column: string, value: FilterValue) {
+    this.#filters.setDraft(column, value);
+  }
+
+  /** Applies a control's value; applying a filter returns to the first page */
+  applyFilter(column: string) {
+    const value = this.#shown()[column];
+    // A commit that changes nothing (e.g. blur without an edit) is a no-op, like a native change event
+    if (filterValuesEqual(value, this.applied()[column])) {
+      return;
+    }
+    this.#showList({
+      ...this.query(),
+      page: 0,
+      filters: { ...this.applied(), [column]: value },
+    });
+  }
+
+  /** MultiSelect applies on every toggle */
+  setAndApply(column: string, value: string[]) {
+    this.#filters.setDraft(column, value);
+    this.applyFilter(column);
   }
 
   /**
-   * Reset all filters
+   * Reset all filters and return to the first page
    */
   resetFilters() {
-    this.filters.set({});
-    this.currentPage.set(0);
-    this.filterResetTrigger.update((val) => val + 1);
+    this.#filters.clear();
+    this.#showList({ ...this.query(), page: 0, filters: {} });
+  }
+
+  // #endregion
+
+  // #region Expanded Products
+
+  /**
+   * Products whose description is expanded on this list view. Still open after
+   * a visit to a product; a new page or filter starts with none (see #navigate).
+   */
+  readonly expandedCodes = signal<readonly string[]>(
+    rememberedExpanded(this.#search()),
+  );
+
+  setExpanded(code: string, expanded: boolean) {
+    const others = this.expandedCodes().filter((c) => c !== code);
+    const codes = expanded ? [...others, code] : others;
+    this.expandedCodes.set(codes);
+    rememberExpanded(this.#search(), codes);
   }
 
   // #endregion
 
   // #region Computed Values
 
-  readonly isLoading = computed(
-    () => this.productsResource.status() === 'loading',
-  );
+  readonly isLoading = this.productsResource.isLoading;
   readonly isError = computed(() => this.productsResource.status() === 'error');
 
   /**
-   * Current data or previous data if loading
+   * Current data, or the previous page's data while the next page loads
    */
-  readonly displayData = computed(() => {
-    const current = this.productsResource.value();
-    const previous = this.previousData();
-    let result;
-    if (current) {
-      result = current;
-    } else {
-      result = previous;
-    }
-    return result;
+  readonly displayData = linkedSignal<
+    ProductPage | undefined,
+    ProductPage | null
+  >({
+    source: () =>
+      this.productsResource.hasValue()
+        ? this.productsResource.value()
+        : undefined,
+    computation: (current, previous) => current ?? previous?.value ?? null,
   });
 
   readonly hasData = computed(() => {
@@ -190,7 +250,7 @@ export class ProductList {
   readonly filteredData = computed(() => {
     const response = this.displayData();
     const allData = response?.products || [];
-    const activeFilters = this.filters();
+    const activeFilters: Record<string, any> = this.applied();
 
     let result = allData;
     if (Object.keys(activeFilters).length > 0) {
@@ -253,13 +313,6 @@ export class ProductList {
   });
 
   /**
-   * Current page data for the table (filtered current page)
-   */
-  readonly currentPageData = computed(() => {
-    return this.filteredData();
-  });
-
-  /**
    * Total number of pages from server
    */
   readonly totalPages = computed(() => {
@@ -267,27 +320,6 @@ export class ProductList {
     const total = response?.total || 0;
     return Math.ceil(total / this.pageSize());
   });
-
-  // #endregion
-
-  // #region Event Handlers
-
-  /**
-   * Handle page changes from the data table
-   * @param newPage New page number
-   */
-  onPageChange(newPage: number) {
-    this.currentPage.set(newPage);
-  }
-
-  /**
-   * Handle page size changes from the data table
-   * @param newPageSize New page size
-   */
-  onPageSizeChange(newPageSize: number) {
-    this.pageSize.set(newPageSize);
-    this.currentPage.set(0); // Reset to first page
-  }
 
   // #endregion
 }

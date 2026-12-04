@@ -1,0 +1,23 @@
+<div class="range-slider">
+  <input
+    type="number"
+    class="range-input"
+    [min]="min()"
+    [max]="max()"
+    [value]="minValue()"
+    (input)="onMinChange($event)"
+    (blur)="commit.emit()"
+    placeholder="Min"
+  />
+  <span class="range-separator">-</span>
+  <input
+    type="number"
+    class="range-input"
+    [min]="min()"
+    [max]="max()"
+    [value]="maxValue()"
+    (input)="onMaxChange($event)"
+    (blur)="commit.emit()"
+    placeholder="Max"
+  />
+</div>

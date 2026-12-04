@@ -1,0 +1,4648 @@
+{
+  "timestamp": "2026-11-19T03:17:14.655Z",
+  "config": {
+    "repetitions": 5,
+    "viewportWidth": 1920,
+    "viewportHeight": 1080,
+    "warmupRounds": 1,
+    "seed": 244308226,
+    "cpuThresholdPct": 25,
+    "cpuMaxWaitMs": 120000,
+    "protocol": "interleaved-shuffled-rounds, fresh-browser-per-run, idle-cpu-gate",
+    "coldBrowser": true
+  },
+  "environment": {
+    "node": "v24.22.2",
+    "os": "darwin 24.6.0 x64",
+    "cpuModel": "Intel(R) Core(TM) i7-8850H CPU @ 2.60GHz",
+    "cpuCores": 12,
+    "totalMemoryGB": 16,
+    "browser": "156.0.8078.4",
+    "playwright": "1.64.1",
+    "gitCommit": "84045d54c184a3698ddcb83c1828e114e685808b",
+    "gitDirty": true,
+    "frameworkVersions": {
+      "Angular": {
+        "@angular/core": "22.2.4",
+        "typescript": "6.0.3"
+      },
+      "React": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "react-router": "8.5.1",
+        "vite": "8.3.5",
+        "typescript": "6.0.3"
+      },
+      "Svelte": {
+        "svelte": "5.57.3",
+        "@sveltejs/kit": "3.1.1",
+        "vite": "8.3.5",
+        "typescript": "6.0.3"
+      },
+      "Solid": {
+        "solid-js": "1.9.18",
+        "@solidjs/router": "1.0.1",
+        "vite": "8.3.5",
+        "typescript": "6.0.3"
+      },
+      "Lit": {
+        "lit": "3.3.3",
+        "vite": "8.3.5",
+        "typescript": "6.0.3"
+      },
+      "Vue": {
+        "vue": "3.5.45",
+        "vue-router": "5.4.0",
+        "vite": "8.3.5",
+        "typescript": "6.0.3"
+      },
+      "Preact": {
+        "preact": "11.1.1",
+        "preact-iso": "2.12.2",
+        "vite": "8.3.5",
+        "typescript": "6.0.3"
+      },
+      "VueVapor": {
+        "vue": "3.6.0-rc.14",
+        "vue-router": "5.4.0",
+        "vite": "8.3.5",
+        "typescript": "6.0.3"
+      },
+      "Solid2": {
+        "solid-js": "2.0.0-rc.21",
+        "@solidjs/web": "2.0.0-rc.21",
+        "@solidjs/router": "2.0.0-next.44",
+        "vite": "8.3.5",
+        "typescript": "6.0.3"
+      }
+    }
+  },
+  "rawRuns": [
+    {
+      "runNumber": 1,
+      "framework": "Angular",
+      "scenario": "initial-page-load-cold-browser",
+      "timestamp": "2026-11-19T03:14:38.792Z",
+      "measurements": [
+        {
+          "name": "time_to_table",
+          "value": 321.1999999284744,
+          "unit": "ms"
+        },
+        {
+          "name": "fcp",
+          "value": 88,
+          "unit": "ms"
+        },
+        {
+          "name": "lcp",
+          "value": 488,
+          "unit": "ms"
+        },
+        {
+          "name": "cls",
+          "value": 0,
+          "unit": "score"
+        },
+        {
+          "name": "tti",
+          "value": 12.899999976158142,
+          "unit": "ms"
+        },
+        {
+          "name": "tbt",
+          "value": 252,
+          "unit": "ms"
+        },
+        {
+          "name": "initial_heap_size",
+          "value": 37300000,
+          "unit": "bytes"
+        },
+        {
+          "name": "initial_used_heap",
+          "value": 24500000,
+          "unit": "bytes"
+        },
+        {
+          "name": "request_count",
+          "value": 56,
+          "unit": "count"
+        },
+        {
+          "name": "total_bytes",
+          "value": 480071,
+          "unit": "bytes"
+        },
+        {
+          "name": "network_duration",
+          "value": 587,
+          "unit": "ms"
+        },
+        {
+          "name": "largest_request",
+          "value": 258363,
+          "unit": "bytes"
+        },
+        {
+          "name": "avg_api_response_time",
+          "value": 4,
+          "unit": "ms"
+        },
+        {
+          "name": "total_navigation_time",
+          "value": 1091,
+          "unit": "ms"
+        }
+      ],
+      "orderInRound": 1,
+      "cpuBusyPct": 1.7,
+      "cpuGateTimedOut": false
+    },
+    {
+      "runNumber": 2,
+      "framework": "Angular",
+      "scenario": "initial-page-load-cold-browser",
+      "timestamp": "2026-11-19T03:15:38.007Z",
+      "measurements": [
+        {
+          "name": "time_to_table",
+          "value": 321.59999990463257,
+          "unit": "ms"
+        },
+        {
+          "name": "fcp",
+          "value": 88,
+          "unit": "ms"
+        },
+        {
+          "name": "lcp",
+          "value": 484,
+          "unit": "ms"
+        },
+        {
+          "name": "cls",
+          "value": 0,
+          "unit": "score"
+        },
+        {
+          "name": "tti",
+          "value": 12.899999976158142,
+          "unit": "ms"
+        },
+        {
+          "name": "tbt",
+          "value": 247,
+          "unit": "ms"
+        },
+        {
+          "name": "initial_heap_size",
+          "value": 39600000,
+          "unit": "bytes"
+        },
+        {
+          "name": "initial_used_heap",
+          "value": 24500000,
+          "unit": "bytes"
+        },
+        {
+          "name": "request_count",
+          "value": 56,
+          "unit": "count"
+        },
+        {
+          "name": "total_bytes",
+          "value": 480071,
+          "unit": "bytes"
+        },
+        {
+          "name": "network_duration",
+          "value": 577,
+          "unit": "ms"
+        },
+        {
+          "name": "largest_request",
+          "value": 258363,
+          "unit": "bytes"
+        },
+        {
+          "name": "avg_api_response_time",
+          "value": 4,
+          "unit": "ms"
+        },
+        {
+          "name": "total_navigation_time",
+          "value": 1081,
+          "unit": "ms"
+        }
+      ],
+      "orderInRound": 9,
+      "cpuBusyPct": 1.1,
+      "cpuGateTimedOut": false
+    },
+    {
+      "runNumber": 3,
+      "framework": "Angular",
+      "scenario": "initial-page-load-cold-browser",
+      "timestamp": "2026-11-19T03:15:52.836Z",
+      "measurements": [
+        {
+          "name": "time_to_table",
+          "value": 322.3000000715256,
+          "unit": "ms"
+        },
+        {
+          "name": "fcp",
+          "value": 88,
+          "unit": "ms"
+        },
+        {
+          "name": "lcp",
+          "value": 488,
+          "unit": "ms"
+        },
+        {
+          "name": "cls",
+          "value": 0,
+          "unit": "score"
+        },
+        {
+          "name": "tti",
+          "value": 13,
+          "unit": "ms"
+        },
+        {
+          "name": "tbt",
+          "value": 253,
+          "unit": "ms"
+        },
+        {
+          "name": "initial_heap_size",
+          "value": 37300000,
+          "unit": "bytes"
+        },
+        {
+          "name": "initial_used_heap",
+          "value": 24500000,
+          "unit": "bytes"
+        },
+        {
+          "name": "request_count",
+          "value": 56,
+          "unit": "count"
+        },
+        {
+          "name": "total_bytes",
+          "value": 480071,
+          "unit": "bytes"
+        },
+        {
+          "name": "network_duration",
+          "value": 592,
+          "unit": "ms"
+        },
+        {
+          "name": "largest_request",
+          "value": 258363,
+          "unit": "bytes"
+        },
+        {
+          "name": "avg_api_response_time",
+          "value": 1,
+          "unit": "ms"
+        },
+        {
+          "name": "total_navigation_time",
+          "value": 1096,
+          "unit": "ms"
+        }
+      ],
+      "orderInRound": 4,
+      "cpuBusyPct": 1.1,
+      "cpuGateTimedOut": false
+    },
+    {
+      "runNumber": 4,
+      "framework": "Angular",
+      "scenario": "initial-page-load-cold-browser",
+      "timestamp": "2026-11-19T03:16:28.059Z",
+      "measurements": [
+        {
+          "name": "time_to_table",
+          "value": 332.8000000715256,
+          "unit": "ms"
+        },
+        {
+          "name": "fcp",
+          "value": 88,
+          "unit": "ms"
+        },
+        {
+          "name": "lcp",
+          "value": 492,
+          "unit": "ms"
+        },
+        {
+          "name": "cls",
+          "value": 0,
+          "unit": "score"
+        },
+        {
+          "name": "tti",
+          "value": 12.600000023841858,
+          "unit": "ms"
+        },
+        {
+          "name": "tbt",
+          "value": 255,
+          "unit": "ms"
+        },
+        {
+          "name": "initial_heap_size",
+          "value": 37300000,
+          "unit": "bytes"
+        },
+        {
+          "name": "initial_used_heap",
+          "value": 24500000,
+          "unit": "bytes"
+        },
+        {
+          "name": "request_count",
+          "value": 56,
+          "unit": "count"
+        },
+        {
+          "name": "total_bytes",
+          "value": 480071,
+          "unit": "bytes"
+        },
+        {
+          "name": "network_duration",
+          "value": 562,
+          "unit": "ms"
+        },
+        {
+          "name": "largest_request",
+          "value": 258363,
+          "unit": "bytes"
+        },
+        {
+          "name": "avg_api_response_time",
+          "value": 5,
+          "unit": "ms"
+        },
+        {
+          "name": "total_navigation_time",
+          "value": 1067,
+          "unit": "ms"
+        }
+      ],
+      "orderInRound": 5,
+      "cpuBusyPct": 1.2,
+      "cpuGateTimedOut": false
+    },
+    {
+      "runNumber": 5,
+      "framework": "Angular",
+      "scenario": "initial-page-load-cold-browser",
+      "timestamp": "2026-11-19T03:17:13.645Z",
+      "measurements": [
+        {
+          "name": "time_to_table",
+          "value": 320.5,
+          "unit": "ms"
+        },
+        {
+          "name": "fcp",
+          "value": 88,
+          "unit": "ms"
+        },
+        {
+          "name": "lcp",
+          "value": 484,
+          "unit": "ms"
+        },
+        {
+          "name": "cls",
+          "value": 0,
+          "unit": "score"
+        },
+        {
+          "name": "tti",
+          "value": 13,
+          "unit": "ms"
+        },
+        {
+          "name": "tbt",
+          "value": 247,
+          "unit": "ms"
+        },
+        {
+          "name": "initial_heap_size",
+          "value": 37300000,
+          "unit": "bytes"
+        },
+        {
+          "name": "initial_used_heap",
+          "value": 24500000,
+          "unit": "bytes"
+        },
+        {
+          "name": "request_count",
+          "value": 56,
+          "unit": "count"
+        },
+        {
+          "name": "total_bytes",
+          "value": 480071,
+          "unit": "bytes"
+        },
+        {
+          "name": "network_duration",
+          "value": 573,
+          "unit": "ms"
+        },
+        {
+          "name": "largest_request",
+          "value": 258363,
+          "unit": "bytes"
+        },
+        {
+          "name": "avg_api_response_time",
+          "value": 4,
+          "unit": "ms"
+        },
+        {
+          "name": "total_navigation_time",
+          "value": 1076,
+          "unit": "ms"
+        }
+      ],
+      "orderInRound": 9,
+      "cpuBusyPct": 1.2,
+      "cpuGateTimedOut": false
+    },
+    {
+      "runNumber": 1,
+      "framework": "React",
+      "scenario": "initial-page-load-cold-browser",
+      "timestamp": "2026-11-19T03:14:49.146Z",
+      "measurements": [
+        {
+          "name": "time_to_table",
+          "value": 171.90000009536743,
+          "unit": "ms"
+        },
+        {
+          "name": "fcp",
+          "value": 88,
+          "unit": "ms"
+        },
+        {
+          "name": "lcp",
+          "value": 328,
+          "unit": "ms"
+        },
+        {
+          "name": "cls",
+          "value": 0,
+          "unit": "score"
+        },
+        {
+          "name": "tti",
+          "value": 11.800000071525574,
+          "unit": "ms"
+        },
+        {
+          "name": "tbt",
+          "value": 98,
+          "unit": "ms"
+        },
+        {
+          "name": "initial_heap_size",
+          "value": 11900000,
+          "unit": "bytes"
+        },
+        {
+          "name": "initial_used_heap",
+          "value": 10000000,
+          "unit": "bytes"
+        },
+        {
+          "name": "request_count",
+          "value": 59,
+          "unit": "count"
+        },
+        {
+          "name": "total_bytes",
+          "value": 483070,
+          "unit": "bytes"
+        },
+        {
+          "name": "network_duration",
+          "value": 402,
+          "unit": "ms"
+        },
+        {
+          "name": "largest_request",
+          "value": 267844,
+          "unit": "bytes"
+        },
+        {
+          "name": "avg_api_response_time",
+          "value": 1,
+          "unit": "ms"
+        },
+        {
+          "name": "total_navigation_time",
+          "value": 906,
+          "unit": "ms"
+        }
+      ],
+      "orderInRound": 4,
+      "cpuBusyPct": 1.7,
+      "cpuGateTimedOut": false
+    },
+    {
+      "runNumber": 2,
+      "framework": "React",
+      "scenario": "initial-page-load-cold-browser",
+      "timestamp": "2026-11-19T03:15:17.350Z",
+      "measurements": [
+        {
+          "name": "time_to_table",
+          "value": 177.79999995231628,
+          "unit": "ms"
+        },
+        {
+          "name": "fcp",
+          "value": 92,
+          "unit": "ms"
+        },
+        {
+          "name": "lcp",
+          "value": 324,
+          "unit": "ms"
+        },
+        {
+          "name": "cls",
+          "value": 0,
+          "unit": "score"
+        },
+        {
+          "name": "tti",
+          "value": 12.199999928474426,
+          "unit": "ms"
+        },
+        {
+          "name": "tbt",
+          "value": 94,
+          "unit": "ms"
+        },
+        {
+          "name": "initial_heap_size",
+          "value": 11200000,
+          "unit": "bytes"
+        },
+        {
+          "name": "initial_used_heap",
+          "value": 10000000,
+          "unit": "bytes"
+        },
+        {
+          "name": "request_count",
+          "value": 59,
+          "unit": "count"
+        },
+        {
+          "name": "total_bytes",
+          "value": 483070,
+          "unit": "bytes"
+        },
+        {
+          "name": "network_duration",
+          "value": 404,
+          "unit": "ms"
+        },
+        {
+          "name": "largest_request",
+          "value": 267844,
+          "unit": "bytes"
+        },
+        {
+          "name": "avg_api_response_time",
+          "value": 2,
+          "unit": "ms"
+        },
+        {
+          "name": "total_navigation_time",
+          "value": 908,
+          "unit": "ms"
+        }
+      ],
+      "orderInRound": 3,
+      "cpuBusyPct": 1.1,
+      "cpuGateTimedOut": false
+    },
+    {
+      "runNumber": 3,
+      "framework": "React",
+      "scenario": "initial-page-load-cold-browser",
+      "timestamp": "2026-11-19T03:15:49.276Z",
+      "measurements": [
+        {
+          "name": "time_to_table",
+          "value": 173.60000002384186,
+          "unit": "ms"
+        },
+        {
+          "name": "fcp",
+          "value": 88,
+          "unit": "ms"
+        },
+        {
+          "name": "lcp",
+          "value": 320,
+          "unit": "ms"
+        },
+        {
+          "name": "cls",
+          "value": 0,
+          "unit": "score"
+        },
+        {
+          "name": "tti",
+          "value": 12.100000023841858,
+          "unit": "ms"
+        },
+        {
+          "name": "tbt",
+          "value": 91,
+          "unit": "ms"
+        },
+        {
+          "name": "initial_heap_size",
+          "value": 11200000,
+          "unit": "bytes"
+        },
+        {
+          "name": "initial_used_heap",
+          "value": 10000000,
+          "unit": "bytes"
+        },
+        {
+          "name": "request_count",
+          "value": 59,
+          "unit": "count"
+        },
+        {
+          "name": "total_bytes",
+          "value": 483070,
+          "unit": "bytes"
+        },
+        {
+          "name": "network_duration",
+          "value": 397,
+          "unit": "ms"
+        },
+        {
+          "name": "largest_request",
+          "value": 267844,
+          "unit": "bytes"
+        },
+        {
+          "name": "avg_api_response_time",
+          "value": 2,
+          "unit": "ms"
+        },
+        {
+          "name": "total_navigation_time",
+          "value": 901,
+          "unit": "ms"
+        }
+      ],
+      "orderInRound": 3,
+      "cpuBusyPct": 1.1,
+      "cpuGateTimedOut": false
+    },
+    {
+      "runNumber": 4,
+      "framework": "React",
+      "scenario": "initial-page-load-cold-browser",
+      "timestamp": "2026-11-19T03:16:14.215Z",
+      "measurements": [
+        {
+          "name": "time_to_table",
+          "value": 172,
+          "unit": "ms"
+        },
+        {
+          "name": "fcp",
+          "value": 88,
+          "unit": "ms"
+        },
+        {
+          "name": "lcp",
+          "value": 308,
+          "unit": "ms"
+        },
+        {
+          "name": "cls",
+          "value": 0,
+          "unit": "score"
+        },
+        {
+          "name": "tti",
+          "value": 12,
+          "unit": "ms"
+        },
+        {
+          "name": "tbt",
+          "value": 81,
+          "unit": "ms"
+        },
+        {
+          "name": "initial_heap_size",
+          "value": 11200000,
+          "unit": "bytes"
+        },
+        {
+          "name": "initial_used_heap",
+          "value": 10000000,
+          "unit": "bytes"
+        },
+        {
+          "name": "request_count",
+          "value": 59,
+          "unit": "count"
+        },
+        {
+          "name": "total_bytes",
+          "value": 483070,
+          "unit": "bytes"
+        },
+        {
+          "name": "network_duration",
+          "value": 384,
+          "unit": "ms"
+        },
+        {
+          "name": "largest_request",
+          "value": 267844,
+          "unit": "bytes"
+        },
+        {
+          "name": "avg_api_response_time",
+          "value": 1,
+          "unit": "ms"
+        },
+        {
+          "name": "total_navigation_time",
+          "value": 889,
+          "unit": "ms"
+        }
+      ],
+      "orderInRound": 1,
+      "cpuBusyPct": 1.2,
+      "cpuGateTimedOut": false
+    },
+    {
+      "runNumber": 5,
+      "framework": "React",
+      "scenario": "initial-page-load-cold-browser",
+      "timestamp": "2026-11-19T03:17:03.321Z",
+      "measurements": [
+        {
+          "name": "time_to_table",
+          "value": 171.89999997615814,
+          "unit": "ms"
+        },
+        {
+          "name": "fcp",
+          "value": 88,
+          "unit": "ms"
+        },
+        {
+          "name": "lcp",
+          "value": 308,
+          "unit": "ms"
+        },
+        {
+          "name": "cls",
+          "value": 0,
+          "unit": "score"
+        },
+        {
+          "name": "tti",
+          "value": 12.600000023841858,
+          "unit": "ms"
+        },
+        {
+          "name": "tbt",
+          "value": 82,
+          "unit": "ms"
+        },
+        {
+          "name": "initial_heap_size",
+          "value": 11900000,
+          "unit": "bytes"
+        },
+        {
+          "name": "initial_used_heap",
+          "value": 10000000,
+          "unit": "bytes"
+        },
+        {
+          "name": "request_count",
+          "value": 59,
+          "unit": "count"
+        },
+        {
+          "name": "total_bytes",
+          "value": 483070,
+          "unit": "bytes"
+        },
+        {
+          "name": "network_duration",
+          "value": 386,
+          "unit": "ms"
+        },
+        {
+          "name": "largest_request",
+          "value": 267844,
+          "unit": "bytes"
+        },
+        {
+          "name": "avg_api_response_time",
+          "value": 1,
+          "unit": "ms"
+        },
+        {
+          "name": "total_navigation_time",
+          "value": 889,
+          "unit": "ms"
+        }
+      ],
+      "orderInRound": 6,
+      "cpuBusyPct": 1.2,
+      "cpuGateTimedOut": false
+    },
+    {
+      "runNumber": 1,
+      "framework": "Svelte",
+      "scenario": "initial-page-load-cold-browser",
+      "timestamp": "2026-11-19T03:14:55.998Z",
+      "measurements": [
+        {
+          "name": "time_to_table",
+          "value": 251.79999995231628,
+          "unit": "ms"
+        },
+        {
+          "name": "fcp",
+          "value": 88,
+          "unit": "ms"
+        },
+        {
+          "name": "lcp",
+          "value": 392,
+          "unit": "ms"
+        },
+        {
+          "name": "cls",
+          "value": 0,
+          "unit": "score"
+        },
+        {
+          "name": "tti",
+          "value": 28.5,
+          "unit": "ms"
+        },
+        {
+          "name": "tbt",
+          "value": 151,
+          "unit": "ms"
+        },
+        {
+          "name": "initial_heap_size",
+          "value": 35100000,
+          "unit": "bytes"
+        },
+        {
+          "name": "initial_used_heap",
+          "value": 18200000,
+          "unit": "bytes"
+        },
+        {
+          "name": "request_count",
+          "value": 72,
+          "unit": "count"
+        },
+        {
+          "name": "total_bytes",
+          "value": 321440,
+          "unit": "bytes"
+        },
+        {
+          "name": "network_duration",
+          "value": 463,
+          "unit": "ms"
+        },
+        {
+          "name": "largest_request",
+          "value": 69470,
+          "unit": "bytes"
+        },
+        {
+          "name": "avg_api_response_time",
+          "value": 1,
+          "unit": "ms"
+        },
+        {
+          "name": "total_navigation_time",
+          "value": 966,
+          "unit": "ms"
+        }
+      ],
+      "orderInRound": 6,
+      "cpuBusyPct": 1.7,
+      "cpuGateTimedOut": false
+    },
+    {
+      "runNumber": 2,
+      "framework": "Svelte",
+      "scenario": "initial-page-load-cold-browser",
+      "timestamp": "2026-11-19T03:15:20.782Z",
+      "measurements": [
+        {
+          "name": "time_to_table",
+          "value": 250.10000002384186,
+          "unit": "ms"
+        },
+        {
+          "name": "fcp",
+          "value": 84,
+          "unit": "ms"
+        },
+        {
+          "name": "lcp",
+          "value": 396,
+          "unit": "ms"
+        },
+        {
+          "name": "cls",
+          "value": 0,
+          "unit": "score"
+        },
+        {
+          "name": "tti",
+          "value": 26,
+          "unit": "ms"
+        },
+        {
+          "name": "tbt",
+          "value": 159,
+          "unit": "ms"
+        },
+        {
+          "name": "initial_heap_size",
+          "value": 35100000,
+          "unit": "bytes"
+        },
+        {
+          "name": "initial_used_heap",
+          "value": 18200000,
+          "unit": "bytes"
+        },
+        {
+          "name": "request_count",
+          "value": 72,
+          "unit": "count"
+        },
+        {
+          "name": "total_bytes",
+          "value": 321440,
+          "unit": "bytes"
+        },
+        {
+          "name": "network_duration",
+          "value": 470,
+          "unit": "ms"
+        },
+        {
+          "name": "largest_request",
+          "value": 69470,
+          "unit": "bytes"
+        },
+        {
+          "name": "avg_api_response_time",
+          "value": 1,
+          "unit": "ms"
+        },
+        {
+          "name": "total_navigation_time",
+          "value": 973,
+          "unit": "ms"
+        }
+      ],
+      "orderInRound": 4,
+      "cpuBusyPct": 1.1,
+      "cpuGateTimedOut": false
+    },
+    {
+      "runNumber": 3,
+      "framework": "Svelte",
+      "scenario": "initial-page-load-cold-browser",
+      "timestamp": "2026-11-19T03:15:45.920Z",
+      "measurements": [
+        {
+          "name": "time_to_table",
+          "value": 252.10000002384186,
+          "unit": "ms"
+        },
+        {
+          "name": "fcp",
+          "value": 84,
+          "unit": "ms"
+        },
+        {
+          "name": "lcp",
+          "value": 396,
+          "unit": "ms"
+        },
+        {
+          "name": "cls",
+          "value": 0,
+          "unit": "score"
+        },
+        {
+          "name": "tti",
+          "value": 26.5,
+          "unit": "ms"
+        },
+        {
+          "name": "tbt",
+          "value": 157,
+          "unit": "ms"
+        },
+        {
+          "name": "initial_heap_size",
+          "value": 35100000,
+          "unit": "bytes"
+        },
+        {
+          "name": "initial_used_heap",
+          "value": 18200000,
+          "unit": "bytes"
+        },
+        {
+          "name": "request_count",
+          "value": 72,
+          "unit": "count"
+        },
+        {
+          "name": "total_bytes",
+          "value": 321440,
+          "unit": "bytes"
+        },
+        {
+          "name": "network_duration",
+          "value": 467,
+          "unit": "ms"
+        },
+        {
+          "name": "largest_request",
+          "value": 69470,
+          "unit": "bytes"
+        },
+        {
+          "name": "avg_api_response_time",
+          "value": 1,
+          "unit": "ms"
+        },
+        {
+          "name": "total_navigation_time",
+          "value": 970,
+          "unit": "ms"
+        }
+      ],
+      "orderInRound": 2,
+      "cpuBusyPct": 1.1,
+      "cpuGateTimedOut": false
+    },
+    {
+      "runNumber": 4,
+      "framework": "Svelte",
+      "scenario": "initial-page-load-cold-browser",
+      "timestamp": "2026-11-19T03:16:41.747Z",
+      "measurements": [
+        {
+          "name": "time_to_table",
+          "value": 253.89999997615814,
+          "unit": "ms"
+        },
+        {
+          "name": "fcp",
+          "value": 84,
+          "unit": "ms"
+        },
+        {
+          "name": "lcp",
+          "value": 408,
+          "unit": "ms"
+        },
+        {
+          "name": "cls",
+          "value": 0,
+          "unit": "score"
+        },
+        {
+          "name": "tti",
+          "value": 26.199999928474426,
+          "unit": "ms"
+        },
+        {
+          "name": "tbt",
+          "value": 167,
+          "unit": "ms"
+        },
+        {
+          "name": "initial_heap_size",
+          "value": 35100000,
+          "unit": "bytes"
+        },
+        {
+          "name": "initial_used_heap",
+          "value": 18200000,
+          "unit": "bytes"
+        },
+        {
+          "name": "request_count",
+          "value": 72,
+          "unit": "count"
+        },
+        {
+          "name": "total_bytes",
+          "value": 321440,
+          "unit": "bytes"
+        },
+        {
+          "name": "network_duration",
+          "value": 480,
+          "unit": "ms"
+        },
+        {
+          "name": "largest_request",
+          "value": 69470,
+          "unit": "bytes"
+        },
+        {
+          "name": "avg_api_response_time",
+          "value": 1,
+          "unit": "ms"
+        },
+        {
+          "name": "total_navigation_time",
+          "value": 985,
+          "unit": "ms"
+        }
+      ],
+      "orderInRound": 9,
+      "cpuBusyPct": 1.2,
+      "cpuGateTimedOut": false
+    },
+    {
+      "runNumber": 5,
+      "framework": "Svelte",
+      "scenario": "initial-page-load-cold-browser",
+      "timestamp": "2026-11-19T03:17:10.103Z",
+      "measurements": [
+        {
+          "name": "time_to_table",
+          "value": 253.60000002384186,
+          "unit": "ms"
+        },
+        {
+          "name": "fcp",
+          "value": 88,
+          "unit": "ms"
+        },
+        {
+          "name": "lcp",
+          "value": 396,
+          "unit": "ms"
+        },
+        {
+          "name": "cls",
+          "value": 0,
+          "unit": "score"
+        },
+        {
+          "name": "tti",
+          "value": 29.799999952316284,
+          "unit": "ms"
+        },
+        {
+          "name": "tbt",
+          "value": 153,
+          "unit": "ms"
+        },
+        {
+          "name": "initial_heap_size",
+          "value": 35100000,
+          "unit": "bytes"
+        },
+        {
+          "name": "initial_used_heap",
+          "value": 18200000,
+          "unit": "bytes"
+        },
+        {
+          "name": "request_count",
+          "value": 72,
+          "unit": "count"
+        },
+        {
+          "name": "total_bytes",
+          "value": 321440,
+          "unit": "bytes"
+        },
+        {
+          "name": "network_duration",
+          "value": 467,
+          "unit": "ms"
+        },
+        {
+          "name": "largest_request",
+          "value": 69470,
+          "unit": "bytes"
+        },
+        {
+          "name": "avg_api_response_time",
+          "value": 1,
+          "unit": "ms"
+        },
+        {
+          "name": "total_navigation_time",
+          "value": 973,
+          "unit": "ms"
+        }
+      ],
+      "orderInRound": 8,
+      "cpuBusyPct": 1.2,
+      "cpuGateTimedOut": false
+    },
+    {
+      "runNumber": 1,
+      "framework": "Solid",
+      "scenario": "initial-page-load-cold-browser",
+      "timestamp": "2026-11-19T03:15:06.141Z",
+      "measurements": [
+        {
+          "name": "time_to_table",
+          "value": 228.80000007152557,
+          "unit": "ms"
+        },
+        {
+          "name": "fcp",
+          "value": 60,
+          "unit": "ms"
+        },
+        {
+          "name": "lcp",
+          "value": 368,
+          "unit": "ms"
+        },
+        {
+          "name": "cls",
+          "value": 0,
+          "unit": "score"
+        },
+        {
+          "name": "tti",
+          "value": 12.399999976158142,
+          "unit": "ms"
+        },
+        {
+          "name": "tbt",
+          "value": 179,
+          "unit": "ms"
+        },
+        {
+          "name": "initial_heap_size",
+          "value": 76600000,
+          "unit": "bytes"
+        },
+        {
+          "name": "initial_used_heap",
+          "value": 50400000,
+          "unit": "bytes"
+        },
+        {
+          "name": "request_count",
+          "value": 59,
+          "unit": "count"
+        },
+        {
+          "name": "total_bytes",
+          "value": 265231,
+          "unit": "bytes"
+        },
+        {
+          "name": "network_duration",
+          "value": 470,
+          "unit": "ms"
+        },
+        {
+          "name": "largest_request",
+          "value": 69470,
+          "unit": "bytes"
+        },
+        {
+          "name": "avg_api_response_time",
+          "value": 1,
+          "unit": "ms"
+        },
+        {
+          "name": "total_navigation_time",
+          "value": 974,
+          "unit": "ms"
+        }
+      ],
+      "orderInRound": 9,
+      "cpuBusyPct": 1.7,
+      "cpuGateTimedOut": false
+    },
+    {
+      "runNumber": 2,
+      "framework": "Solid",
+      "scenario": "initial-page-load-cold-browser",
+      "timestamp": "2026-11-19T03:15:34.464Z",
+      "measurements": [
+        {
+          "name": "time_to_table",
+          "value": 228.89999997615814,
+          "unit": "ms"
+        },
+        {
+          "name": "fcp",
+          "value": 64,
+          "unit": "ms"
+        },
+        {
+          "name": "lcp",
+          "value": 388,
+          "unit": "ms"
+        },
+        {
+          "name": "cls",
+          "value": 0,
+          "unit": "score"
+        },
+        {
+          "name": "tti",
+          "value": 13.299999952316284,
+          "unit": "ms"
+        },
+        {
+          "name": "tbt",
+          "value": 198,
+          "unit": "ms"
+        },
+        {
+          "name": "initial_heap_size",
+          "value": 76600000,
+          "unit": "bytes"
+        },
+        {
+          "name": "initial_used_heap",
+          "value": 50400000,
+          "unit": "bytes"
+        },
+        {
+          "name": "request_count",
+          "value": 59,
+          "unit": "count"
+        },
+        {
+          "name": "total_bytes",
+          "value": 265231,
+          "unit": "bytes"
+        },
+        {
+          "name": "network_duration",
+          "value": 487,
+          "unit": "ms"
+        },
+        {
+          "name": "largest_request",
+          "value": 69470,
+          "unit": "bytes"
+        },
+        {
+          "name": "avg_api_response_time",
+          "value": 1,
+          "unit": "ms"
+        },
+        {
+          "name": "total_navigation_time",
+          "value": 991,
+          "unit": "ms"
+        }
+      ],
+      "orderInRound": 8,
+      "cpuBusyPct": 1.1,
+      "cpuGateTimedOut": false
+    },
+    {
+      "runNumber": 3,
+      "framework": "Solid",
+      "scenario": "initial-page-load-cold-browser",
+      "timestamp": "2026-11-19T03:15:59.635Z",
+      "measurements": [
+        {
+          "name": "time_to_table",
+          "value": 228.5,
+          "unit": "ms"
+        },
+        {
+          "name": "fcp",
+          "value": 60,
+          "unit": "ms"
+        },
+        {
+          "name": "lcp",
+          "value": 368,
+          "unit": "ms"
+        },
+        {
+          "name": "cls",
+          "value": 0,
+          "unit": "score"
+        },
+        {
+          "name": "tti",
+          "value": 12.100000023841858,
+          "unit": "ms"
+        },
+        {
+          "name": "tbt",
+          "value": 179,
+          "unit": "ms"
+        },
+        {
+          "name": "initial_heap_size",
+          "value": 76600000,
+          "unit": "bytes"
+        },
+        {
+          "name": "initial_used_heap",
+          "value": 50400000,
+          "unit": "bytes"
+        },
+        {
+          "name": "request_count",
+          "value": 59,
+          "unit": "count"
+        },
+        {
+          "name": "total_bytes",
+          "value": 265231,
+          "unit": "bytes"
+        },
+        {
+          "name": "network_duration",
+          "value": 471,
+          "unit": "ms"
+        },
+        {
+          "name": "largest_request",
+          "value": 69470,
+          "unit": "bytes"
+        },
+        {
+          "name": "avg_api_response_time",
+          "value": 1,
+          "unit": "ms"
+        },
+        {
+          "name": "total_navigation_time",
+          "value": 975,
+          "unit": "ms"
+        }
+      ],
+      "orderInRound": 6,
+      "cpuBusyPct": 1.1,
+      "cpuGateTimedOut": false
+    },
+    {
+      "runNumber": 4,
+      "framework": "Solid",
+      "scenario": "initial-page-load-cold-browser",
+      "timestamp": "2026-11-19T03:16:38.304Z",
+      "measurements": [
+        {
+          "name": "time_to_table",
+          "value": 233.89999997615814,
+          "unit": "ms"
+        },
+        {
+          "name": "fcp",
+          "value": 64,
+          "unit": "ms"
+        },
+        {
+          "name": "lcp",
+          "value": 380,
+          "unit": "ms"
+        },
+        {
+          "name": "cls",
+          "value": 0,
+          "unit": "score"
+        },
+        {
+          "name": "tti",
+          "value": 12.200000047683716,
+          "unit": "ms"
+        },
+        {
+          "name": "tbt",
+          "value": 186,
+          "unit": "ms"
+        },
+        {
+          "name": "initial_heap_size",
+          "value": 76600000,
+          "unit": "bytes"
+        },
+        {
+          "name": "initial_used_heap",
+          "value": 50400000,
+          "unit": "bytes"
+        },
+        {
+          "name": "request_count",
+          "value": 59,
+          "unit": "count"
+        },
+        {
+          "name": "total_bytes",
+          "value": 265231,
+          "unit": "bytes"
+        },
+        {
+          "name": "network_duration",
+          "value": 487,
+          "unit": "ms"
+        },
+        {
+          "name": "largest_request",
+          "value": 69470,
+          "unit": "bytes"
+        },
+        {
+          "name": "avg_api_response_time",
+          "value": 1,
+          "unit": "ms"
+        },
+        {
+          "name": "total_navigation_time",
+          "value": 991,
+          "unit": "ms"
+        }
+      ],
+      "orderInRound": 8,
+      "cpuBusyPct": 1.2,
+      "cpuGateTimedOut": false
+    },
+    {
+      "runNumber": 5,
+      "framework": "Solid",
+      "scenario": "initial-page-load-cold-browser",
+      "timestamp": "2026-11-19T03:16:59.967Z",
+      "measurements": [
+        {
+          "name": "time_to_table",
+          "value": 232.5,
+          "unit": "ms"
+        },
+        {
+          "name": "fcp",
+          "value": 60,
+          "unit": "ms"
+        },
+        {
+          "name": "lcp",
+          "value": 388,
+          "unit": "ms"
+        },
+        {
+          "name": "cls",
+          "value": 0,
+          "unit": "score"
+        },
+        {
+          "name": "tti",
+          "value": 12.100000023841858,
+          "unit": "ms"
+        },
+        {
+          "name": "tbt",
+          "value": 199,
+          "unit": "ms"
+        },
+        {
+          "name": "initial_heap_size",
+          "value": 76600000,
+          "unit": "bytes"
+        },
+        {
+          "name": "initial_used_heap",
+          "value": 50400000,
+          "unit": "bytes"
+        },
+        {
+          "name": "request_count",
+          "value": 59,
+          "unit": "count"
+        },
+        {
+          "name": "total_bytes",
+          "value": 265231,
+          "unit": "bytes"
+        },
+        {
+          "name": "network_duration",
+          "value": 485,
+          "unit": "ms"
+        },
+        {
+          "name": "largest_request",
+          "value": 69470,
+          "unit": "bytes"
+        },
+        {
+          "name": "avg_api_response_time",
+          "value": 1,
+          "unit": "ms"
+        },
+        {
+          "name": "total_navigation_time",
+          "value": 989,
+          "unit": "ms"
+        }
+      ],
+      "orderInRound": 5,
+      "cpuBusyPct": 1.2,
+      "cpuGateTimedOut": false
+    },
+    {
+      "runNumber": 1,
+      "framework": "Lit",
+      "scenario": "initial-page-load-cold-browser",
+      "timestamp": "2026-11-19T03:15:02.702Z",
+      "measurements": [
+        {
+          "name": "time_to_table",
+          "value": 191,
+          "unit": "ms"
+        },
+        {
+          "name": "fcp",
+          "value": 60,
+          "unit": "ms"
+        },
+        {
+          "name": "lcp",
+          "value": 360,
+          "unit": "ms"
+        },
+        {
+          "name": "cls",
+          "value": 0,
+          "unit": "score"
+        },
+        {
+          "name": "tti",
+          "value": 12,
+          "unit": "ms"
+        },
+        {
+          "name": "tbt",
+          "value": 177,
+          "unit": "ms"
+        },
+        {
+          "name": "initial_heap_size",
+          "value": 17100000,
+          "unit": "bytes"
+        },
+        {
+          "name": "initial_used_heap",
+          "value": 10600000,
+          "unit": "bytes"
+        },
+        {
+          "name": "request_count",
+          "value": 54,
+          "unit": "count"
+        },
+        {
+          "name": "total_bytes",
+          "value": 269206,
+          "unit": "bytes"
+        },
+        {
+          "name": "network_duration",
+          "value": 404,
+          "unit": "ms"
+        },
+        {
+          "name": "largest_request",
+          "value": 94371,
+          "unit": "bytes"
+        },
+        {
+          "name": "avg_api_response_time",
+          "value": 11,
+          "unit": "ms"
+        },
+        {
+          "name": "total_navigation_time",
+          "value": 908,
+          "unit": "ms"
+        }
+      ],
+      "orderInRound": 8,
+      "cpuBusyPct": 1.7,
+      "cpuGateTimedOut": false
+    },
+    {
+      "runNumber": 2,
+      "framework": "Lit",
+      "scenario": "initial-page-load-cold-browser",
+      "timestamp": "2026-11-19T03:15:13.985Z",
+      "measurements": [
+        {
+          "name": "time_to_table",
+          "value": 188.59999990463257,
+          "unit": "ms"
+        },
+        {
+          "name": "fcp",
+          "value": 60,
+          "unit": "ms"
+        },
+        {
+          "name": "lcp",
+          "value": 356,
+          "unit": "ms"
+        },
+        {
+          "name": "cls",
+          "value": 0,
+          "unit": "score"
+        },
+        {
+          "name": "tti",
+          "value": 12.399999976158142,
+          "unit": "ms"
+        },
+        {
+          "name": "tbt",
+          "value": 174,
+          "unit": "ms"
+        },
+        {
+          "name": "initial_heap_size",
+          "value": 17100000,
+          "unit": "bytes"
+        },
+        {
+          "name": "initial_used_heap",
+          "value": 10000000,
+          "unit": "bytes"
+        },
+        {
+          "name": "request_count",
+          "value": 54,
+          "unit": "count"
+        },
+        {
+          "name": "total_bytes",
+          "value": 269206,
+          "unit": "bytes"
+        },
+        {
+          "name": "network_duration",
+          "value": 401,
+          "unit": "ms"
+        },
+        {
+          "name": "largest_request",
+          "value": 94371,
+          "unit": "bytes"
+        },
+        {
+          "name": "avg_api_response_time",
+          "value": 11,
+          "unit": "ms"
+        },
+        {
+          "name": "total_navigation_time",
+          "value": 904,
+          "unit": "ms"
+        }
+      ],
+      "orderInRound": 2,
+      "cpuBusyPct": 1.1,
+      "cpuGateTimedOut": false
+    },
+    {
+      "runNumber": 3,
+      "framework": "Lit",
+      "scenario": "initial-page-load-cold-browser",
+      "timestamp": "2026-11-19T03:15:56.202Z",
+      "measurements": [
+        {
+          "name": "time_to_table",
+          "value": 189.80000007152557,
+          "unit": "ms"
+        },
+        {
+          "name": "fcp",
+          "value": 60,
+          "unit": "ms"
+        },
+        {
+          "name": "lcp",
+          "value": 352,
+          "unit": "ms"
+        },
+        {
+          "name": "cls",
+          "value": 0,
+          "unit": "score"
+        },
+        {
+          "name": "tti",
+          "value": 12.200000047683716,
+          "unit": "ms"
+        },
+        {
+          "name": "tbt",
+          "value": 169,
+          "unit": "ms"
+        },
+        {
+          "name": "initial_heap_size",
+          "value": 17100000,
+          "unit": "bytes"
+        },
+        {
+          "name": "initial_used_heap",
+          "value": 10600000,
+          "unit": "bytes"
+        },
+        {
+          "name": "request_count",
+          "value": 54,
+          "unit": "count"
+        },
+        {
+          "name": "total_bytes",
+          "value": 269206,
+          "unit": "bytes"
+        },
+        {
+          "name": "network_duration",
+          "value": 398,
+          "unit": "ms"
+        },
+        {
+          "name": "largest_request",
+          "value": 94371,
+          "unit": "bytes"
+        },
+        {
+          "name": "avg_api_response_time",
+          "value": 11,
+          "unit": "ms"
+        },
+        {
+          "name": "total_navigation_time",
+          "value": 901,
+          "unit": "ms"
+        }
+      ],
+      "orderInRound": 5,
+      "cpuBusyPct": 1.1,
+      "cpuGateTimedOut": false
+    },
+    {
+      "runNumber": 4,
+      "framework": "Lit",
+      "scenario": "initial-page-load-cold-browser",
+      "timestamp": "2026-11-19T03:16:34.851Z",
+      "measurements": [
+        {
+          "name": "time_to_table",
+          "value": 188.30000007152557,
+          "unit": "ms"
+        },
+        {
+          "name": "fcp",
+          "value": 60,
+          "unit": "ms"
+        },
+        {
+          "name": "lcp",
+          "value": 368,
+          "unit": "ms"
+        },
+        {
+          "name": "cls",
+          "value": 0,
+          "unit": "score"
+        },
+        {
+          "name": "tti",
+          "value": 12,
+          "unit": "ms"
+        },
+        {
+          "name": "tbt",
+          "value": 185,
+          "unit": "ms"
+        },
+        {
+          "name": "initial_heap_size",
+          "value": 17100000,
+          "unit": "bytes"
+        },
+        {
+          "name": "initial_used_heap",
+          "value": 10600000,
+          "unit": "bytes"
+        },
+        {
+          "name": "request_count",
+          "value": 54,
+          "unit": "count"
+        },
+        {
+          "name": "total_bytes",
+          "value": 269206,
+          "unit": "bytes"
+        },
+        {
+          "name": "network_duration",
+          "value": 414,
+          "unit": "ms"
+        },
+        {
+          "name": "largest_request",
+          "value": 94371,
+          "unit": "bytes"
+        },
+        {
+          "name": "avg_api_response_time",
+          "value": 11,
+          "unit": "ms"
+        },
+        {
+          "name": "total_navigation_time",
+          "value": 920,
+          "unit": "ms"
+        }
+      ],
+      "orderInRound": 7,
+      "cpuBusyPct": 1.2,
+      "cpuGateTimedOut": false
+    },
+    {
+      "runNumber": 5,
+      "framework": "Lit",
+      "scenario": "initial-page-load-cold-browser",
+      "timestamp": "2026-11-19T03:16:49.551Z",
+      "measurements": [
+        {
+          "name": "time_to_table",
+          "value": 189.10000002384186,
+          "unit": "ms"
+        },
+        {
+          "name": "fcp",
+          "value": 60,
+          "unit": "ms"
+        },
+        {
+          "name": "lcp",
+          "value": 368,
+          "unit": "ms"
+        },
+        {
+          "name": "cls",
+          "value": 0,
+          "unit": "score"
+        },
+        {
+          "name": "tti",
+          "value": 12.100000023841858,
+          "unit": "ms"
+        },
+        {
+          "name": "tbt",
+          "value": 186,
+          "unit": "ms"
+        },
+        {
+          "name": "initial_heap_size",
+          "value": 17100000,
+          "unit": "bytes"
+        },
+        {
+          "name": "initial_used_heap",
+          "value": 10600000,
+          "unit": "bytes"
+        },
+        {
+          "name": "request_count",
+          "value": 54,
+          "unit": "count"
+        },
+        {
+          "name": "total_bytes",
+          "value": 269206,
+          "unit": "bytes"
+        },
+        {
+          "name": "network_duration",
+          "value": 413,
+          "unit": "ms"
+        },
+        {
+          "name": "largest_request",
+          "value": 94371,
+          "unit": "bytes"
+        },
+        {
+          "name": "avg_api_response_time",
+          "value": 11,
+          "unit": "ms"
+        },
+        {
+          "name": "total_navigation_time",
+          "value": 918,
+          "unit": "ms"
+        }
+      ],
+      "orderInRound": 2,
+      "cpuBusyPct": 1.2,
+      "cpuGateTimedOut": false
+    },
+    {
+      "runNumber": 1,
+      "framework": "Vue",
+      "scenario": "initial-page-load-cold-browser",
+      "timestamp": "2026-11-19T03:14:52.569Z",
+      "measurements": [
+        {
+          "name": "time_to_table",
+          "value": 220.10000002384186,
+          "unit": "ms"
+        },
+        {
+          "name": "fcp",
+          "value": 72,
+          "unit": "ms"
+        },
+        {
+          "name": "lcp",
+          "value": 368,
+          "unit": "ms"
+        },
+        {
+          "name": "cls",
+          "value": 0,
+          "unit": "score"
+        },
+        {
+          "name": "tti",
+          "value": 12.399999976158142,
+          "unit": "ms"
+        },
+        {
+          "name": "tbt",
+          "value": 162,
+          "unit": "ms"
+        },
+        {
+          "name": "initial_heap_size",
+          "value": 33100000,
+          "unit": "bytes"
+        },
+        {
+          "name": "initial_used_heap",
+          "value": 16100000,
+          "unit": "bytes"
+        },
+        {
+          "name": "request_count",
+          "value": 58,
+          "unit": "count"
+        },
+        {
+          "name": "total_bytes",
+          "value": 305690,
+          "unit": "bytes"
+        },
+        {
+          "name": "network_duration",
+          "value": 448,
+          "unit": "ms"
+        },
+        {
+          "name": "largest_request",
+          "value": 96763,
+          "unit": "bytes"
+        },
+        {
+          "name": "avg_api_response_time",
+          "value": 6,
+          "unit": "ms"
+        },
+        {
+          "name": "total_navigation_time",
+          "value": 951,
+          "unit": "ms"
+        }
+      ],
+      "orderInRound": 5,
+      "cpuBusyPct": 1.7,
+      "cpuGateTimedOut": false
+    },
+    {
+      "runNumber": 2,
+      "framework": "Vue",
+      "scenario": "initial-page-load-cold-browser",
+      "timestamp": "2026-11-19T03:15:24.190Z",
+      "measurements": [
+        {
+          "name": "time_to_table",
+          "value": 204.89999997615814,
+          "unit": "ms"
+        },
+        {
+          "name": "fcp",
+          "value": 68,
+          "unit": "ms"
+        },
+        {
+          "name": "lcp",
+          "value": 352,
+          "unit": "ms"
+        },
+        {
+          "name": "cls",
+          "value": 0,
+          "unit": "score"
+        },
+        {
+          "name": "tti",
+          "value": 12.399999976158142,
+          "unit": "ms"
+        },
+        {
+          "name": "tbt",
+          "value": 148,
+          "unit": "ms"
+        },
+        {
+          "name": "initial_heap_size",
+          "value": 33100000,
+          "unit": "bytes"
+        },
+        {
+          "name": "initial_used_heap",
+          "value": 16100000,
+          "unit": "bytes"
+        },
+        {
+          "name": "request_count",
+          "value": 58,
+          "unit": "count"
+        },
+        {
+          "name": "total_bytes",
+          "value": 305690,
+          "unit": "bytes"
+        },
+        {
+          "name": "network_duration",
+          "value": 430,
+          "unit": "ms"
+        },
+        {
+          "name": "largest_request",
+          "value": 96763,
+          "unit": "bytes"
+        },
+        {
+          "name": "avg_api_response_time",
+          "value": 1,
+          "unit": "ms"
+        },
+        {
+          "name": "total_navigation_time",
+          "value": 934,
+          "unit": "ms"
+        }
+      ],
+      "orderInRound": 5,
+      "cpuBusyPct": 1.1,
+      "cpuGateTimedOut": false
+    },
+    {
+      "runNumber": 3,
+      "framework": "Vue",
+      "scenario": "initial-page-load-cold-browser",
+      "timestamp": "2026-11-19T03:16:03.026Z",
+      "measurements": [
+        {
+          "name": "time_to_table",
+          "value": 205.30000007152557,
+          "unit": "ms"
+        },
+        {
+          "name": "fcp",
+          "value": 68,
+          "unit": "ms"
+        },
+        {
+          "name": "lcp",
+          "value": 340,
+          "unit": "ms"
+        },
+        {
+          "name": "cls",
+          "value": 0,
+          "unit": "score"
+        },
+        {
+          "name": "tti",
+          "value": 12.100000023841858,
+          "unit": "ms"
+        },
+        {
+          "name": "tbt",
+          "value": 140,
+          "unit": "ms"
+        },
+        {
+          "name": "initial_heap_size",
+          "value": 33100000,
+          "unit": "bytes"
+        },
+        {
+          "name": "initial_used_heap",
+          "value": 16100000,
+          "unit": "bytes"
+        },
+        {
+          "name": "request_count",
+          "value": 58,
+          "unit": "count"
+        },
+        {
+          "name": "total_bytes",
+          "value": 305690,
+          "unit": "bytes"
+        },
+        {
+          "name": "network_duration",
+          "value": 414,
+          "unit": "ms"
+        },
+        {
+          "name": "largest_request",
+          "value": 96763,
+          "unit": "bytes"
+        },
+        {
+          "name": "avg_api_response_time",
+          "value": 1,
+          "unit": "ms"
+        },
+        {
+          "name": "total_navigation_time",
+          "value": 917,
+          "unit": "ms"
+        }
+      ],
+      "orderInRound": 7,
+      "cpuBusyPct": 1.1,
+      "cpuGateTimedOut": false
+    },
+    {
+      "runNumber": 4,
+      "framework": "Vue",
+      "scenario": "initial-page-load-cold-browser",
+      "timestamp": "2026-11-19T03:16:31.465Z",
+      "measurements": [
+        {
+          "name": "time_to_table",
+          "value": 204.70000004768372,
+          "unit": "ms"
+        },
+        {
+          "name": "fcp",
+          "value": 68,
+          "unit": "ms"
+        },
+        {
+          "name": "lcp",
+          "value": 356,
+          "unit": "ms"
+        },
+        {
+          "name": "cls",
+          "value": 0,
+          "unit": "score"
+        },
+        {
+          "name": "tti",
+          "value": 12.100000023841858,
+          "unit": "ms"
+        },
+        {
+          "name": "tbt",
+          "value": 154,
+          "unit": "ms"
+        },
+        {
+          "name": "initial_heap_size",
+          "value": 33100000,
+          "unit": "bytes"
+        },
+        {
+          "name": "initial_used_heap",
+          "value": 16100000,
+          "unit": "bytes"
+        },
+        {
+          "name": "request_count",
+          "value": 58,
+          "unit": "count"
+        },
+        {
+          "name": "total_bytes",
+          "value": 305690,
+          "unit": "bytes"
+        },
+        {
+          "name": "network_duration",
+          "value": 432,
+          "unit": "ms"
+        },
+        {
+          "name": "largest_request",
+          "value": 96763,
+          "unit": "bytes"
+        },
+        {
+          "name": "avg_api_response_time",
+          "value": 4,
+          "unit": "ms"
+        },
+        {
+          "name": "total_navigation_time",
+          "value": 937,
+          "unit": "ms"
+        }
+      ],
+      "orderInRound": 6,
+      "cpuBusyPct": 1.2,
+      "cpuGateTimedOut": false
+    },
+    {
+      "runNumber": 5,
+      "framework": "Vue",
+      "scenario": "initial-page-load-cold-browser",
+      "timestamp": "2026-11-19T03:16:46.170Z",
+      "measurements": [
+        {
+          "name": "time_to_table",
+          "value": 207.20000004768372,
+          "unit": "ms"
+        },
+        {
+          "name": "fcp",
+          "value": 68,
+          "unit": "ms"
+        },
+        {
+          "name": "lcp",
+          "value": 360,
+          "unit": "ms"
+        },
+        {
+          "name": "cls",
+          "value": 0,
+          "unit": "score"
+        },
+        {
+          "name": "tti",
+          "value": 12.100000023841858,
+          "unit": "ms"
+        },
+        {
+          "name": "tbt",
+          "value": 160,
+          "unit": "ms"
+        },
+        {
+          "name": "initial_heap_size",
+          "value": 33100000,
+          "unit": "bytes"
+        },
+        {
+          "name": "initial_used_heap",
+          "value": 16100000,
+          "unit": "bytes"
+        },
+        {
+          "name": "request_count",
+          "value": 58,
+          "unit": "count"
+        },
+        {
+          "name": "total_bytes",
+          "value": 305690,
+          "unit": "bytes"
+        },
+        {
+          "name": "network_duration",
+          "value": 432,
+          "unit": "ms"
+        },
+        {
+          "name": "largest_request",
+          "value": 96763,
+          "unit": "bytes"
+        },
+        {
+          "name": "avg_api_response_time",
+          "value": 1,
+          "unit": "ms"
+        },
+        {
+          "name": "total_navigation_time",
+          "value": 937,
+          "unit": "ms"
+        }
+      ],
+      "orderInRound": 1,
+      "cpuBusyPct": 1.2,
+      "cpuGateTimedOut": false
+    },
+    {
+      "runNumber": 1,
+      "framework": "Preact",
+      "scenario": "initial-page-load-cold-browser",
+      "timestamp": "2026-11-19T03:14:59.332Z",
+      "measurements": [
+        {
+          "name": "time_to_table",
+          "value": 147.39999997615814,
+          "unit": "ms"
+        },
+        {
+          "name": "fcp",
+          "value": 56,
+          "unit": "ms"
+        },
+        {
+          "name": "lcp",
+          "value": 304,
+          "unit": "ms"
+        },
+        {
+          "name": "cls",
+          "value": 0,
+          "unit": "score"
+        },
+        {
+          "name": "tti",
+          "value": 12,
+          "unit": "ms"
+        },
+        {
+          "name": "tbt",
+          "value": 102,
+          "unit": "ms"
+        },
+        {
+          "name": "initial_heap_size",
+          "value": 11200000,
+          "unit": "bytes"
+        },
+        {
+          "name": "initial_used_heap",
+          "value": 10000000,
+          "unit": "bytes"
+        },
+        {
+          "name": "request_count",
+          "value": 58,
+          "unit": "count"
+        },
+        {
+          "name": "total_bytes",
+          "value": 233742,
+          "unit": "bytes"
+        },
+        {
+          "name": "network_duration",
+          "value": 380,
+          "unit": "ms"
+        },
+        {
+          "name": "largest_request",
+          "value": 69470,
+          "unit": "bytes"
+        },
+        {
+          "name": "avg_api_response_time",
+          "value": 2,
+          "unit": "ms"
+        },
+        {
+          "name": "total_navigation_time",
+          "value": 882,
+          "unit": "ms"
+        }
+      ],
+      "orderInRound": 7,
+      "cpuBusyPct": 1.7,
+      "cpuGateTimedOut": false
+    },
+    {
+      "runNumber": 2,
+      "framework": "Preact",
+      "scenario": "initial-page-load-cold-browser",
+      "timestamp": "2026-11-19T03:15:31.007Z",
+      "measurements": [
+        {
+          "name": "time_to_table",
+          "value": 147.89999997615814,
+          "unit": "ms"
+        },
+        {
+          "name": "fcp",
+          "value": 56,
+          "unit": "ms"
+        },
+        {
+          "name": "lcp",
+          "value": 280,
+          "unit": "ms"
+        },
+        {
+          "name": "cls",
+          "value": 0,
+          "unit": "score"
+        },
+        {
+          "name": "tti",
+          "value": 12.399999976158142,
+          "unit": "ms"
+        },
+        {
+          "name": "tbt",
+          "value": 78,
+          "unit": "ms"
+        },
+        {
+          "name": "initial_heap_size",
+          "value": 10600000,
+          "unit": "bytes"
+        },
+        {
+          "name": "initial_used_heap",
+          "value": 10000000,
+          "unit": "bytes"
+        },
+        {
+          "name": "request_count",
+          "value": 58,
+          "unit": "count"
+        },
+        {
+          "name": "total_bytes",
+          "value": 233742,
+          "unit": "bytes"
+        },
+        {
+          "name": "network_duration",
+          "value": 358,
+          "unit": "ms"
+        },
+        {
+          "name": "largest_request",
+          "value": 69470,
+          "unit": "bytes"
+        },
+        {
+          "name": "avg_api_response_time",
+          "value": 1,
+          "unit": "ms"
+        },
+        {
+          "name": "total_navigation_time",
+          "value": 861,
+          "unit": "ms"
+        }
+      ],
+      "orderInRound": 7,
+      "cpuBusyPct": 1.1,
+      "cpuGateTimedOut": false
+    },
+    {
+      "runNumber": 3,
+      "framework": "Preact",
+      "scenario": "initial-page-load-cold-browser",
+      "timestamp": "2026-11-19T03:16:06.354Z",
+      "measurements": [
+        {
+          "name": "time_to_table",
+          "value": 148.69999992847443,
+          "unit": "ms"
+        },
+        {
+          "name": "fcp",
+          "value": 52,
+          "unit": "ms"
+        },
+        {
+          "name": "lcp",
+          "value": 296,
+          "unit": "ms"
+        },
+        {
+          "name": "cls",
+          "value": 0,
+          "unit": "score"
+        },
+        {
+          "name": "tti",
+          "value": 12,
+          "unit": "ms"
+        },
+        {
+          "name": "tbt",
+          "value": 94,
+          "unit": "ms"
+        },
+        {
+          "name": "initial_heap_size",
+          "value": 11200000,
+          "unit": "bytes"
+        },
+        {
+          "name": "initial_used_heap",
+          "value": 10000000,
+          "unit": "bytes"
+        },
+        {
+          "name": "request_count",
+          "value": 58,
+          "unit": "count"
+        },
+        {
+          "name": "total_bytes",
+          "value": 233742,
+          "unit": "bytes"
+        },
+        {
+          "name": "network_duration",
+          "value": 372,
+          "unit": "ms"
+        },
+        {
+          "name": "largest_request",
+          "value": 69470,
+          "unit": "bytes"
+        },
+        {
+          "name": "avg_api_response_time",
+          "value": 2,
+          "unit": "ms"
+        },
+        {
+          "name": "total_navigation_time",
+          "value": 876,
+          "unit": "ms"
+        }
+      ],
+      "orderInRound": 8,
+      "cpuBusyPct": 1.1,
+      "cpuGateTimedOut": false
+    },
+    {
+      "runNumber": 4,
+      "framework": "Preact",
+      "scenario": "initial-page-load-cold-browser",
+      "timestamp": "2026-11-19T03:16:17.554Z",
+      "measurements": [
+        {
+          "name": "time_to_table",
+          "value": 148.90000009536743,
+          "unit": "ms"
+        },
+        {
+          "name": "fcp",
+          "value": 56,
+          "unit": "ms"
+        },
+        {
+          "name": "lcp",
+          "value": 296,
+          "unit": "ms"
+        },
+        {
+          "name": "cls",
+          "value": 0,
+          "unit": "score"
+        },
+        {
+          "name": "tti",
+          "value": 12.200000047683716,
+          "unit": "ms"
+        },
+        {
+          "name": "tbt",
+          "value": 94,
+          "unit": "ms"
+        },
+        {
+          "name": "initial_heap_size",
+          "value": 10600000,
+          "unit": "bytes"
+        },
+        {
+          "name": "initial_used_heap",
+          "value": 10000000,
+          "unit": "bytes"
+        },
+        {
+          "name": "request_count",
+          "value": 58,
+          "unit": "count"
+        },
+        {
+          "name": "total_bytes",
+          "value": 233742,
+          "unit": "bytes"
+        },
+        {
+          "name": "network_duration",
+          "value": 377,
+          "unit": "ms"
+        },
+        {
+          "name": "largest_request",
+          "value": 69470,
+          "unit": "bytes"
+        },
+        {
+          "name": "avg_api_response_time",
+          "value": 2,
+          "unit": "ms"
+        },
+        {
+          "name": "total_navigation_time",
+          "value": 882,
+          "unit": "ms"
+        }
+      ],
+      "orderInRound": 2,
+      "cpuBusyPct": 1.2,
+      "cpuGateTimedOut": false
+    },
+    {
+      "runNumber": 5,
+      "framework": "Preact",
+      "scenario": "initial-page-load-cold-browser",
+      "timestamp": "2026-11-19T03:17:06.669Z",
+      "measurements": [
+        {
+          "name": "time_to_table",
+          "value": 148.70000004768372,
+          "unit": "ms"
+        },
+        {
+          "name": "fcp",
+          "value": 56,
+          "unit": "ms"
+        },
+        {
+          "name": "lcp",
+          "value": 296,
+          "unit": "ms"
+        },
+        {
+          "name": "cls",
+          "value": 0,
+          "unit": "score"
+        },
+        {
+          "name": "tti",
+          "value": 12.300000071525574,
+          "unit": "ms"
+        },
+        {
+          "name": "tbt",
+          "value": 93,
+          "unit": "ms"
+        },
+        {
+          "name": "initial_heap_size",
+          "value": 11200000,
+          "unit": "bytes"
+        },
+        {
+          "name": "initial_used_heap",
+          "value": 10000000,
+          "unit": "bytes"
+        },
+        {
+          "name": "request_count",
+          "value": 58,
+          "unit": "count"
+        },
+        {
+          "name": "total_bytes",
+          "value": 233742,
+          "unit": "bytes"
+        },
+        {
+          "name": "network_duration",
+          "value": 383,
+          "unit": "ms"
+        },
+        {
+          "name": "largest_request",
+          "value": 69470,
+          "unit": "bytes"
+        },
+        {
+          "name": "avg_api_response_time",
+          "value": 2,
+          "unit": "ms"
+        },
+        {
+          "name": "total_navigation_time",
+          "value": 887,
+          "unit": "ms"
+        }
+      ],
+      "orderInRound": 7,
+      "cpuBusyPct": 1.2,
+      "cpuGateTimedOut": false
+    },
+    {
+      "runNumber": 1,
+      "framework": "VueVapor",
+      "scenario": "initial-page-load-cold-browser",
+      "timestamp": "2026-11-19T03:14:45.780Z",
+      "measurements": [
+        {
+          "name": "time_to_table",
+          "value": 285.2000000476837,
+          "unit": "ms"
+        },
+        {
+          "name": "fcp",
+          "value": 72,
+          "unit": "ms"
+        },
+        {
+          "name": "lcp",
+          "value": 444,
+          "unit": "ms"
+        },
+        {
+          "name": "cls",
+          "value": 0,
+          "unit": "score"
+        },
+        {
+          "name": "tti",
+          "value": 12.100000023841858,
+          "unit": "ms"
+        },
+        {
+          "name": "tbt",
+          "value": 229,
+          "unit": "ms"
+        },
+        {
+          "name": "initial_heap_size",
+          "value": 39600000,
+          "unit": "bytes"
+        },
+        {
+          "name": "initial_used_heap",
+          "value": 29400000,
+          "unit": "bytes"
+        },
+        {
+          "name": "request_count",
+          "value": 58,
+          "unit": "count"
+        },
+        {
+          "name": "total_bytes",
+          "value": 376823,
+          "unit": "bytes"
+        },
+        {
+          "name": "network_duration",
+          "value": 520,
+          "unit": "ms"
+        },
+        {
+          "name": "largest_request",
+          "value": 167481,
+          "unit": "bytes"
+        },
+        {
+          "name": "avg_api_response_time",
+          "value": 1,
+          "unit": "ms"
+        },
+        {
+          "name": "total_navigation_time",
+          "value": 1024,
+          "unit": "ms"
+        }
+      ],
+      "orderInRound": 3,
+      "cpuBusyPct": 1.7,
+      "cpuGateTimedOut": false
+    },
+    {
+      "runNumber": 2,
+      "framework": "VueVapor",
+      "scenario": "initial-page-load-cold-browser",
+      "timestamp": "2026-11-19T03:15:10.619Z",
+      "measurements": [
+        {
+          "name": "time_to_table",
+          "value": 286.7999999523163,
+          "unit": "ms"
+        },
+        {
+          "name": "fcp",
+          "value": 72,
+          "unit": "ms"
+        },
+        {
+          "name": "lcp",
+          "value": 428,
+          "unit": "ms"
+        },
+        {
+          "name": "cls",
+          "value": 0,
+          "unit": "score"
+        },
+        {
+          "name": "tti",
+          "value": 12,
+          "unit": "ms"
+        },
+        {
+          "name": "tbt",
+          "value": 223,
+          "unit": "ms"
+        },
+        {
+          "name": "initial_heap_size",
+          "value": 39600000,
+          "unit": "bytes"
+        },
+        {
+          "name": "initial_used_heap",
+          "value": 23100000,
+          "unit": "bytes"
+        },
+        {
+          "name": "request_count",
+          "value": 58,
+          "unit": "count"
+        },
+        {
+          "name": "total_bytes",
+          "value": 376823,
+          "unit": "bytes"
+        },
+        {
+          "name": "network_duration",
+          "value": 502,
+          "unit": "ms"
+        },
+        {
+          "name": "largest_request",
+          "value": 167481,
+          "unit": "bytes"
+        },
+        {
+          "name": "avg_api_response_time",
+          "value": 0,
+          "unit": "ms"
+        },
+        {
+          "name": "total_navigation_time",
+          "value": 1005,
+          "unit": "ms"
+        }
+      ],
+      "orderInRound": 1,
+      "cpuBusyPct": 1.1,
+      "cpuGateTimedOut": false
+    },
+    {
+      "runNumber": 3,
+      "framework": "VueVapor",
+      "scenario": "initial-page-load-cold-browser",
+      "timestamp": "2026-11-19T03:15:42.492Z",
+      "measurements": [
+        {
+          "name": "time_to_table",
+          "value": 278.7000000476837,
+          "unit": "ms"
+        },
+        {
+          "name": "fcp",
+          "value": 72,
+          "unit": "ms"
+        },
+        {
+          "name": "lcp",
+          "value": 428,
+          "unit": "ms"
+        },
+        {
+          "name": "cls",
+          "value": 0,
+          "unit": "score"
+        },
+        {
+          "name": "tti",
+          "value": 12,
+          "unit": "ms"
+        },
+        {
+          "name": "tbt",
+          "value": 223,
+          "unit": "ms"
+        },
+        {
+          "name": "initial_heap_size",
+          "value": 39600000,
+          "unit": "bytes"
+        },
+        {
+          "name": "initial_used_heap",
+          "value": 23100000,
+          "unit": "bytes"
+        },
+        {
+          "name": "request_count",
+          "value": 58,
+          "unit": "count"
+        },
+        {
+          "name": "total_bytes",
+          "value": 376823,
+          "unit": "bytes"
+        },
+        {
+          "name": "network_duration",
+          "value": 500,
+          "unit": "ms"
+        },
+        {
+          "name": "largest_request",
+          "value": 167481,
+          "unit": "bytes"
+        },
+        {
+          "name": "avg_api_response_time",
+          "value": 1,
+          "unit": "ms"
+        },
+        {
+          "name": "total_navigation_time",
+          "value": 1004,
+          "unit": "ms"
+        }
+      ],
+      "orderInRound": 1,
+      "cpuBusyPct": 1.1,
+      "cpuGateTimedOut": false
+    },
+    {
+      "runNumber": 4,
+      "framework": "VueVapor",
+      "scenario": "initial-page-load-cold-browser",
+      "timestamp": "2026-11-19T03:16:24.529Z",
+      "measurements": [
+        {
+          "name": "time_to_table",
+          "value": 281,
+          "unit": "ms"
+        },
+        {
+          "name": "fcp",
+          "value": 72,
+          "unit": "ms"
+        },
+        {
+          "name": "lcp",
+          "value": 440,
+          "unit": "ms"
+        },
+        {
+          "name": "cls",
+          "value": 0,
+          "unit": "score"
+        },
+        {
+          "name": "tti",
+          "value": 12.199999928474426,
+          "unit": "ms"
+        },
+        {
+          "name": "tbt",
+          "value": 234,
+          "unit": "ms"
+        },
+        {
+          "name": "initial_heap_size",
+          "value": 39600000,
+          "unit": "bytes"
+        },
+        {
+          "name": "initial_used_heap",
+          "value": 29400000,
+          "unit": "bytes"
+        },
+        {
+          "name": "request_count",
+          "value": 58,
+          "unit": "count"
+        },
+        {
+          "name": "total_bytes",
+          "value": 376823,
+          "unit": "bytes"
+        },
+        {
+          "name": "network_duration",
+          "value": 505,
+          "unit": "ms"
+        },
+        {
+          "name": "largest_request",
+          "value": 167481,
+          "unit": "bytes"
+        },
+        {
+          "name": "avg_api_response_time",
+          "value": 1,
+          "unit": "ms"
+        },
+        {
+          "name": "total_navigation_time",
+          "value": 1010,
+          "unit": "ms"
+        }
+      ],
+      "orderInRound": 4,
+      "cpuBusyPct": 1.2,
+      "cpuGateTimedOut": false
+    },
+    {
+      "runNumber": 5,
+      "framework": "VueVapor",
+      "scenario": "initial-page-load-cold-browser",
+      "timestamp": "2026-11-19T03:16:53.010Z",
+      "measurements": [
+        {
+          "name": "time_to_table",
+          "value": 282.59999990463257,
+          "unit": "ms"
+        },
+        {
+          "name": "fcp",
+          "value": 72,
+          "unit": "ms"
+        },
+        {
+          "name": "lcp",
+          "value": 424,
+          "unit": "ms"
+        },
+        {
+          "name": "cls",
+          "value": 0,
+          "unit": "score"
+        },
+        {
+          "name": "tti",
+          "value": 12.099999904632568,
+          "unit": "ms"
+        },
+        {
+          "name": "tbt",
+          "value": 217,
+          "unit": "ms"
+        },
+        {
+          "name": "initial_heap_size",
+          "value": 39600000,
+          "unit": "bytes"
+        },
+        {
+          "name": "initial_used_heap",
+          "value": 29400000,
+          "unit": "bytes"
+        },
+        {
+          "name": "request_count",
+          "value": 58,
+          "unit": "count"
+        },
+        {
+          "name": "total_bytes",
+          "value": 376823,
+          "unit": "bytes"
+        },
+        {
+          "name": "network_duration",
+          "value": 493,
+          "unit": "ms"
+        },
+        {
+          "name": "largest_request",
+          "value": 167481,
+          "unit": "bytes"
+        },
+        {
+          "name": "avg_api_response_time",
+          "value": 1,
+          "unit": "ms"
+        },
+        {
+          "name": "total_navigation_time",
+          "value": 997,
+          "unit": "ms"
+        }
+      ],
+      "orderInRound": 3,
+      "cpuBusyPct": 1.2,
+      "cpuGateTimedOut": false
+    },
+    {
+      "runNumber": 1,
+      "framework": "Solid2",
+      "scenario": "initial-page-load-cold-browser",
+      "timestamp": "2026-11-19T03:14:42.295Z",
+      "measurements": [
+        {
+          "name": "time_to_table",
+          "value": 274.3000000715256,
+          "unit": "ms"
+        },
+        {
+          "name": "fcp",
+          "value": 452,
+          "unit": "ms"
+        },
+        {
+          "name": "lcp",
+          "value": 452,
+          "unit": "ms"
+        },
+        {
+          "name": "cls",
+          "value": 0,
+          "unit": "score"
+        },
+        {
+          "name": "tti",
+          "value": 12.200000047683716,
+          "unit": "ms"
+        },
+        {
+          "name": "tbt",
+          "value": 247,
+          "unit": "ms"
+        },
+        {
+          "name": "initial_heap_size",
+          "value": 72200000,
+          "unit": "bytes"
+        },
+        {
+          "name": "initial_used_heap",
+          "value": 50400000,
+          "unit": "bytes"
+        },
+        {
+          "name": "request_count",
+          "value": 58,
+          "unit": "count"
+        },
+        {
+          "name": "total_bytes",
+          "value": 325648,
+          "unit": "bytes"
+        },
+        {
+          "name": "network_duration",
+          "value": 503,
+          "unit": "ms"
+        },
+        {
+          "name": "largest_request",
+          "value": 107118,
+          "unit": "bytes"
+        },
+        {
+          "name": "avg_api_response_time",
+          "value": 1,
+          "unit": "ms"
+        },
+        {
+          "name": "total_navigation_time",
+          "value": 1007,
+          "unit": "ms"
+        }
+      ],
+      "orderInRound": 2,
+      "cpuBusyPct": 1.7,
+      "cpuGateTimedOut": false
+    },
+    {
+      "runNumber": 2,
+      "framework": "Solid2",
+      "scenario": "initial-page-load-cold-browser",
+      "timestamp": "2026-11-19T03:15:27.689Z",
+      "measurements": [
+        {
+          "name": "time_to_table",
+          "value": 285.2000000476837,
+          "unit": "ms"
+        },
+        {
+          "name": "fcp",
+          "value": 464,
+          "unit": "ms"
+        },
+        {
+          "name": "lcp",
+          "value": 464,
+          "unit": "ms"
+        },
+        {
+          "name": "cls",
+          "value": 0,
+          "unit": "score"
+        },
+        {
+          "name": "tti",
+          "value": 12,
+          "unit": "ms"
+        },
+        {
+          "name": "tbt",
+          "value": 266,
+          "unit": "ms"
+        },
+        {
+          "name": "initial_heap_size",
+          "value": 72200000,
+          "unit": "bytes"
+        },
+        {
+          "name": "initial_used_heap",
+          "value": 50400000,
+          "unit": "bytes"
+        },
+        {
+          "name": "request_count",
+          "value": 58,
+          "unit": "count"
+        },
+        {
+          "name": "total_bytes",
+          "value": 325648,
+          "unit": "bytes"
+        },
+        {
+          "name": "network_duration",
+          "value": 504,
+          "unit": "ms"
+        },
+        {
+          "name": "largest_request",
+          "value": 107118,
+          "unit": "bytes"
+        },
+        {
+          "name": "avg_api_response_time",
+          "value": 2,
+          "unit": "ms"
+        },
+        {
+          "name": "total_navigation_time",
+          "value": 1008,
+          "unit": "ms"
+        }
+      ],
+      "orderInRound": 6,
+      "cpuBusyPct": 1.1,
+      "cpuGateTimedOut": false
+    },
+    {
+      "runNumber": 3,
+      "framework": "Solid2",
+      "scenario": "initial-page-load-cold-browser",
+      "timestamp": "2026-11-19T03:16:09.863Z",
+      "measurements": [
+        {
+          "name": "time_to_table",
+          "value": 284.89999997615814,
+          "unit": "ms"
+        },
+        {
+          "name": "fcp",
+          "value": 460,
+          "unit": "ms"
+        },
+        {
+          "name": "lcp",
+          "value": 460,
+          "unit": "ms"
+        },
+        {
+          "name": "cls",
+          "value": 0,
+          "unit": "score"
+        },
+        {
+          "name": "tti",
+          "value": 12.399999976158142,
+          "unit": "ms"
+        },
+        {
+          "name": "tbt",
+          "value": 257,
+          "unit": "ms"
+        },
+        {
+          "name": "initial_heap_size",
+          "value": 72200000,
+          "unit": "bytes"
+        },
+        {
+          "name": "initial_used_heap",
+          "value": 50400000,
+          "unit": "bytes"
+        },
+        {
+          "name": "request_count",
+          "value": 58,
+          "unit": "count"
+        },
+        {
+          "name": "total_bytes",
+          "value": 325648,
+          "unit": "bytes"
+        },
+        {
+          "name": "network_duration",
+          "value": 506,
+          "unit": "ms"
+        },
+        {
+          "name": "largest_request",
+          "value": 107118,
+          "unit": "bytes"
+        },
+        {
+          "name": "avg_api_response_time",
+          "value": 1,
+          "unit": "ms"
+        },
+        {
+          "name": "total_navigation_time",
+          "value": 1010,
+          "unit": "ms"
+        }
+      ],
+      "orderInRound": 9,
+      "cpuBusyPct": 1.1,
+      "cpuGateTimedOut": false
+    },
+    {
+      "runNumber": 4,
+      "framework": "Solid2",
+      "scenario": "initial-page-load-cold-browser",
+      "timestamp": "2026-11-19T03:16:21.055Z",
+      "measurements": [
+        {
+          "name": "time_to_table",
+          "value": 281.39999997615814,
+          "unit": "ms"
+        },
+        {
+          "name": "fcp",
+          "value": 448,
+          "unit": "ms"
+        },
+        {
+          "name": "lcp",
+          "value": 448,
+          "unit": "ms"
+        },
+        {
+          "name": "cls",
+          "value": 0,
+          "unit": "score"
+        },
+        {
+          "name": "tti",
+          "value": 11.899999976158142,
+          "unit": "ms"
+        },
+        {
+          "name": "tbt",
+          "value": 245,
+          "unit": "ms"
+        },
+        {
+          "name": "initial_heap_size",
+          "value": 72200000,
+          "unit": "bytes"
+        },
+        {
+          "name": "initial_used_heap",
+          "value": 50400000,
+          "unit": "bytes"
+        },
+        {
+          "name": "request_count",
+          "value": 58,
+          "unit": "count"
+        },
+        {
+          "name": "total_bytes",
+          "value": 325648,
+          "unit": "bytes"
+        },
+        {
+          "name": "network_duration",
+          "value": 501,
+          "unit": "ms"
+        },
+        {
+          "name": "largest_request",
+          "value": 107118,
+          "unit": "bytes"
+        },
+        {
+          "name": "avg_api_response_time",
+          "value": 2,
+          "unit": "ms"
+        },
+        {
+          "name": "total_navigation_time",
+          "value": 1006,
+          "unit": "ms"
+        }
+      ],
+      "orderInRound": 3,
+      "cpuBusyPct": 1.2,
+      "cpuGateTimedOut": false
+    },
+    {
+      "runNumber": 5,
+      "framework": "Solid2",
+      "scenario": "initial-page-load-cold-browser",
+      "timestamp": "2026-11-19T03:16:56.518Z",
+      "measurements": [
+        {
+          "name": "time_to_table",
+          "value": 273.7000000476837,
+          "unit": "ms"
+        },
+        {
+          "name": "fcp",
+          "value": 452,
+          "unit": "ms"
+        },
+        {
+          "name": "lcp",
+          "value": 452,
+          "unit": "ms"
+        },
+        {
+          "name": "cls",
+          "value": 0,
+          "unit": "score"
+        },
+        {
+          "name": "tti",
+          "value": 12,
+          "unit": "ms"
+        },
+        {
+          "name": "tbt",
+          "value": 247,
+          "unit": "ms"
+        },
+        {
+          "name": "initial_heap_size",
+          "value": 72200000,
+          "unit": "bytes"
+        },
+        {
+          "name": "initial_used_heap",
+          "value": 50400000,
+          "unit": "bytes"
+        },
+        {
+          "name": "request_count",
+          "value": 58,
+          "unit": "count"
+        },
+        {
+          "name": "total_bytes",
+          "value": 325648,
+          "unit": "bytes"
+        },
+        {
+          "name": "network_duration",
+          "value": 507,
+          "unit": "ms"
+        },
+        {
+          "name": "largest_request",
+          "value": 107118,
+          "unit": "bytes"
+        },
+        {
+          "name": "avg_api_response_time",
+          "value": 2,
+          "unit": "ms"
+        },
+        {
+          "name": "total_navigation_time",
+          "value": 1011,
+          "unit": "ms"
+        }
+      ],
+      "orderInRound": 4,
+      "cpuBusyPct": 1.2,
+      "cpuGateTimedOut": false
+    }
+  ],
+  "aggregated": [
+    {
+      "framework": "Angular",
+      "scenario": "initial-page-load-cold-browser",
+      "totalRuns": 5,
+      "discardedRuns": [],
+      "median": {
+        "time_to_table": 321.59999990463257,
+        "fcp": 88,
+        "lcp": 488,
+        "cls": 0,
+        "tti": 12.899999976158142,
+        "tbt": 252,
+        "initial_heap_size": 37300000,
+        "initial_used_heap": 24500000,
+        "request_count": 56,
+        "total_bytes": 480071,
+        "network_duration": 577,
+        "largest_request": 258363,
+        "avg_api_response_time": 4,
+        "total_navigation_time": 1081
+      },
+      "mean": {
+        "time_to_table": 323.67999999523164,
+        "fcp": 88,
+        "lcp": 487.2,
+        "cls": 0,
+        "tti": 12.879999995231628,
+        "tbt": 250.8,
+        "initial_heap_size": 37760000,
+        "initial_used_heap": 24500000,
+        "request_count": 56,
+        "total_bytes": 480071,
+        "network_duration": 578.2,
+        "largest_request": 258363,
+        "avg_api_response_time": 3.6,
+        "total_navigation_time": 1082.2
+      },
+      "min": {
+        "time_to_table": 320.5,
+        "fcp": 88,
+        "lcp": 484,
+        "cls": 0,
+        "tti": 12.600000023841858,
+        "tbt": 247,
+        "initial_heap_size": 37300000,
+        "initial_used_heap": 24500000,
+        "request_count": 56,
+        "total_bytes": 480071,
+        "network_duration": 562,
+        "largest_request": 258363,
+        "avg_api_response_time": 1,
+        "total_navigation_time": 1067
+      },
+      "max": {
+        "time_to_table": 332.8000000715256,
+        "fcp": 88,
+        "lcp": 492,
+        "cls": 0,
+        "tti": 13,
+        "tbt": 255,
+        "initial_heap_size": 39600000,
+        "initial_used_heap": 24500000,
+        "request_count": 56,
+        "total_bytes": 480071,
+        "network_duration": 592,
+        "largest_request": 258363,
+        "avg_api_response_time": 5,
+        "total_navigation_time": 1096
+      },
+      "stdDev": {
+        "time_to_table": 4.597129579611853,
+        "fcp": 0,
+        "lcp": 2.993325909419153,
+        "cls": 0,
+        "tti": 0.1469693741847005,
+        "tbt": 3.249615361854384,
+        "initial_heap_size": 920000,
+        "initial_used_heap": 0,
+        "request_count": 0,
+        "total_bytes": 0,
+        "network_duration": 10.571660229122008,
+        "largest_request": 0,
+        "avg_api_response_time": 1.3564659966250536,
+        "total_navigation_time": 10.380751417888783
+      },
+      "cv": {
+        "time_to_table": 0.014202698899158357,
+        "fcp": 0,
+        "lcp": 0.0061439365956879165,
+        "cls": 0,
+        "tti": 0.011410665701794316,
+        "tbt": 0.012956999050456077,
+        "initial_heap_size": 0.024364406779661018,
+        "initial_used_heap": 0,
+        "request_count": 0,
+        "total_bytes": 0,
+        "network_duration": 0.018283743045869955,
+        "largest_request": 0,
+        "avg_api_response_time": 0.376796110173626,
+        "total_navigation_time": 0.00959226706513471
+      }
+    },
+    {
+      "framework": "React",
+      "scenario": "initial-page-load-cold-browser",
+      "totalRuns": 5,
+      "discardedRuns": [],
+      "median": {
+        "time_to_table": 172,
+        "fcp": 88,
+        "lcp": 320,
+        "cls": 0,
+        "tti": 12.100000023841858,
+        "tbt": 91,
+        "initial_heap_size": 11200000,
+        "initial_used_heap": 10000000,
+        "request_count": 59,
+        "total_bytes": 483070,
+        "network_duration": 397,
+        "largest_request": 267844,
+        "avg_api_response_time": 1,
+        "total_navigation_time": 901
+      },
+      "mean": {
+        "time_to_table": 173.44000000953673,
+        "fcp": 88.8,
+        "lcp": 317.6,
+        "cls": 0,
+        "tti": 12.140000009536744,
+        "tbt": 89.2,
+        "initial_heap_size": 11480000,
+        "initial_used_heap": 10000000,
+        "request_count": 59,
+        "total_bytes": 483070,
+        "network_duration": 394.6,
+        "largest_request": 267844,
+        "avg_api_response_time": 1.4,
+        "total_navigation_time": 898.6
+      },
+      "min": {
+        "time_to_table": 171.89999997615814,
+        "fcp": 88,
+        "lcp": 308,
+        "cls": 0,
+        "tti": 11.800000071525574,
+        "tbt": 81,
+        "initial_heap_size": 11200000,
+        "initial_used_heap": 10000000,
+        "request_count": 59,
+        "total_bytes": 483070,
+        "network_duration": 384,
+        "largest_request": 267844,
+        "avg_api_response_time": 1,
+        "total_navigation_time": 889
+      },
+      "max": {
+        "time_to_table": 177.79999995231628,
+        "fcp": 92,
+        "lcp": 328,
+        "cls": 0,
+        "tti": 12.600000023841858,
+        "tbt": 98,
+        "initial_heap_size": 11900000,
+        "initial_used_heap": 10000000,
+        "request_count": 59,
+        "total_bytes": 483070,
+        "network_duration": 404,
+        "largest_request": 267844,
+        "avg_api_response_time": 2,
+        "total_navigation_time": 908
+      },
+      "stdDev": {
+        "time_to_table": 2.273851330739485,
+        "fcp": 1.5999999999999999,
+        "lcp": 8.2365041127896,
+        "cls": 0,
+        "tti": 0.265329969210684,
+        "tbt": 6.675327707311455,
+        "initial_heap_size": 342928.5639896449,
+        "initial_used_heap": 0,
+        "request_count": 0,
+        "total_bytes": 0,
+        "network_duration": 8.187795796183488,
+        "largest_request": 0,
+        "avg_api_response_time": 0.4898979485566356,
+        "total_navigation_time": 8.16333265278342
+      },
+      "cv": {
+        "time_to_table": 0.013110305181125782,
+        "fcp": 0.018018018018018018,
+        "lcp": 0.025933577181327452,
+        "cls": 0,
+        "tti": 0.02185584588156923,
+        "tbt": 0.07483551241380555,
+        "initial_heap_size": 0.02987182613150217,
+        "initial_used_heap": 0,
+        "request_count": 0,
+        "total_bytes": 0,
+        "network_duration": 0.02074960921485932,
+        "largest_request": 0,
+        "avg_api_response_time": 0.3499271061118826,
+        "total_navigation_time": 0.009084501060297597
+      }
+    },
+    {
+      "framework": "Svelte",
+      "scenario": "initial-page-load-cold-browser",
+      "totalRuns": 5,
+      "discardedRuns": [],
+      "median": {
+        "time_to_table": 252.10000002384186,
+        "fcp": 84,
+        "lcp": 396,
+        "cls": 0,
+        "tti": 26.5,
+        "tbt": 157,
+        "initial_heap_size": 35100000,
+        "initial_used_heap": 18200000,
+        "request_count": 72,
+        "total_bytes": 321440,
+        "network_duration": 467,
+        "largest_request": 69470,
+        "avg_api_response_time": 1,
+        "total_navigation_time": 973
+      },
+      "mean": {
+        "time_to_table": 252.3,
+        "fcp": 85.6,
+        "lcp": 397.6,
+        "cls": 0,
+        "tti": 27.399999976158142,
+        "tbt": 157.4,
+        "initial_heap_size": 35100000,
+        "initial_used_heap": 18200000,
+        "request_count": 72,
+        "total_bytes": 321440,
+        "network_duration": 469.4,
+        "largest_request": 69470,
+        "avg_api_response_time": 1,
+        "total_navigation_time": 973.4
+      },
+      "min": {
+        "time_to_table": 250.10000002384186,
+        "fcp": 84,
+        "lcp": 392,
+        "cls": 0,
+        "tti": 26,
+        "tbt": 151,
+        "initial_heap_size": 35100000,
+        "initial_used_heap": 18200000,
+        "request_count": 72,
+        "total_bytes": 321440,
+        "network_duration": 463,
+        "largest_request": 69470,
+        "avg_api_response_time": 1,
+        "total_navigation_time": 966
+      },
+      "max": {
+        "time_to_table": 253.89999997615814,
+        "fcp": 88,
+        "lcp": 408,
+        "cls": 0,
+        "tti": 29.799999952316284,
+        "tbt": 167,
+        "initial_heap_size": 35100000,
+        "initial_used_heap": 18200000,
+        "request_count": 72,
+        "total_bytes": 321440,
+        "network_duration": 480,
+        "largest_request": 69470,
+        "avg_api_response_time": 1,
+        "total_navigation_time": 985
+      },
+      "stdDev": {
+        "time_to_table": 1.3696714875427383,
+        "fcp": 1.9595917942265424,
+        "lcp": 5.4258639865002145,
+        "cls": 0,
+        "tti": 1.4953260475748789,
+        "tbt": 5.571355310873647,
+        "initial_heap_size": 0,
+        "initial_used_heap": 0,
+        "request_count": 0,
+        "total_bytes": 0,
+        "network_duration": 5.748043145279966,
+        "largest_request": 0,
+        "avg_api_response_time": 0,
+        "total_navigation_time": 6.343500610861482
+      },
+      "cv": {
+        "time_to_table": 0.0054287415281123194,
+        "fcp": 0.022892427502646525,
+        "lcp": 0.013646539201459291,
+        "cls": 0,
+        "tti": 0.05457394338963588,
+        "tbt": 0.03539615826476269,
+        "initial_heap_size": 0,
+        "initial_used_heap": 0,
+        "request_count": 0,
+        "total_bytes": 0,
+        "network_duration": 0.01224551160051122,
+        "largest_request": 0,
+        "avg_api_response_time": 0,
+        "total_navigation_time": 0.006516848788639287
+      }
+    },
+    {
+      "framework": "Solid",
+      "scenario": "initial-page-load-cold-browser",
+      "totalRuns": 5,
+      "discardedRuns": [],
+      "median": {
+        "time_to_table": 228.89999997615814,
+        "fcp": 60,
+        "lcp": 380,
+        "cls": 0,
+        "tti": 12.200000047683716,
+        "tbt": 186,
+        "initial_heap_size": 76600000,
+        "initial_used_heap": 50400000,
+        "request_count": 59,
+        "total_bytes": 265231,
+        "network_duration": 485,
+        "largest_request": 69470,
+        "avg_api_response_time": 1,
+        "total_navigation_time": 989
+      },
+      "mean": {
+        "time_to_table": 230.52000000476838,
+        "fcp": 61.6,
+        "lcp": 378.4,
+        "cls": 0,
+        "tti": 12.420000004768372,
+        "tbt": 188.2,
+        "initial_heap_size": 76600000,
+        "initial_used_heap": 50400000,
+        "request_count": 59,
+        "total_bytes": 265231,
+        "network_duration": 480,
+        "largest_request": 69470,
+        "avg_api_response_time": 1,
+        "total_navigation_time": 984
+      },
+      "min": {
+        "time_to_table": 228.5,
+        "fcp": 60,
+        "lcp": 368,
+        "cls": 0,
+        "tti": 12.100000023841858,
+        "tbt": 179,
+        "initial_heap_size": 76600000,
+        "initial_used_heap": 50400000,
+        "request_count": 59,
+        "total_bytes": 265231,
+        "network_duration": 470,
+        "largest_request": 69470,
+        "avg_api_response_time": 1,
+        "total_navigation_time": 974
+      },
+      "max": {
+        "time_to_table": 233.89999997615814,
+        "fcp": 64,
+        "lcp": 388,
+        "cls": 0,
+        "tti": 13.299999952316284,
+        "tbt": 199,
+        "initial_heap_size": 76600000,
+        "initial_used_heap": 50400000,
+        "request_count": 59,
+        "total_bytes": 265231,
+        "network_duration": 487,
+        "largest_request": 69470,
+        "avg_api_response_time": 1,
+        "total_navigation_time": 991
+      },
+      "stdDev": {
+        "time_to_table": 2.236425705004693,
+        "fcp": 1.9595917942265426,
+        "lcp": 8.97997772825746,
+        "cls": 0,
+        "tti": 0.4534313322945223,
+        "tbt": 8.795453370918409,
+        "initial_heap_size": 0,
+        "initial_used_heap": 0,
+        "request_count": 0,
+        "total_bytes": 0,
+        "network_duration": 7.797435475847171,
+        "largest_request": 0,
+        "avg_api_response_time": 0,
+        "total_navigation_time": 7.797435475847171
+      },
+      "cv": {
+        "time_to_table": 0.009701655843130453,
+        "fcp": 0.03181155510108024,
+        "lcp": 0.02373144219941189,
+        "cls": 0,
+        "tti": 0.03650815878586456,
+        "tbt": 0.04673460877214883,
+        "initial_heap_size": 0,
+        "initial_used_heap": 0,
+        "request_count": 0,
+        "total_bytes": 0,
+        "network_duration": 0.016244657241348274,
+        "largest_request": 0,
+        "avg_api_response_time": 0,
+        "total_navigation_time": 0.007924223044560133
+      }
+    },
+    {
+      "framework": "Lit",
+      "scenario": "initial-page-load-cold-browser",
+      "totalRuns": 5,
+      "discardedRuns": [],
+      "median": {
+        "time_to_table": 189.10000002384186,
+        "fcp": 60,
+        "lcp": 360,
+        "cls": 0,
+        "tti": 12.100000023841858,
+        "tbt": 177,
+        "initial_heap_size": 17100000,
+        "initial_used_heap": 10600000,
+        "request_count": 54,
+        "total_bytes": 269206,
+        "network_duration": 404,
+        "largest_request": 94371,
+        "avg_api_response_time": 11,
+        "total_navigation_time": 908
+      },
+      "mean": {
+        "time_to_table": 189.36000001430511,
+        "fcp": 60,
+        "lcp": 360.8,
+        "cls": 0,
+        "tti": 12.140000009536744,
+        "tbt": 178.2,
+        "initial_heap_size": 17100000,
+        "initial_used_heap": 10480000,
+        "request_count": 54,
+        "total_bytes": 269206,
+        "network_duration": 406,
+        "largest_request": 94371,
+        "avg_api_response_time": 11,
+        "total_navigation_time": 910.2
+      },
+      "min": {
+        "time_to_table": 188.30000007152557,
+        "fcp": 60,
+        "lcp": 352,
+        "cls": 0,
+        "tti": 12,
+        "tbt": 169,
+        "initial_heap_size": 17100000,
+        "initial_used_heap": 10000000,
+        "request_count": 54,
+        "total_bytes": 269206,
+        "network_duration": 398,
+        "largest_request": 94371,
+        "avg_api_response_time": 11,
+        "total_navigation_time": 901
+      },
+      "max": {
+        "time_to_table": 191,
+        "fcp": 60,
+        "lcp": 368,
+        "cls": 0,
+        "tti": 12.399999976158142,
+        "tbt": 186,
+        "initial_heap_size": 17100000,
+        "initial_used_heap": 10600000,
+        "request_count": 54,
+        "total_bytes": 269206,
+        "network_duration": 414,
+        "largest_request": 94371,
+        "avg_api_response_time": 11,
+        "total_navigation_time": 920
+      },
+      "stdDev": {
+        "time_to_table": 0.9645724486910289,
+        "fcp": 0,
+        "lcp": 6.3999999999999995,
+        "cls": 0,
+        "tti": 0.14966628973615542,
+        "tbt": 6.49307323229917,
+        "initial_heap_size": 0,
+        "initial_used_heap": 240000,
+        "request_count": 0,
+        "total_bytes": 0,
+        "network_duration": 6.418722614352485,
+        "largest_request": 0,
+        "avg_api_response_time": 0,
+        "total_navigation_time": 7.547184905645283
+      },
+      "cv": {
+        "time_to_table": 0.005093855347582175,
+        "fcp": 0,
+        "lcp": 0.017738359201773832,
+        "cls": 0,
+        "tti": 0.012328359935632869,
+        "tbt": 0.0364369990589179,
+        "initial_heap_size": 0,
+        "initial_used_heap": 0.022900763358778626,
+        "request_count": 0,
+        "total_bytes": 0,
+        "network_duration": 0.01580966161170563,
+        "largest_request": 0,
+        "avg_api_response_time": 0,
+        "total_navigation_time": 0.008291787415562824
+      }
+    },
+    {
+      "framework": "Vue",
+      "scenario": "initial-page-load-cold-browser",
+      "totalRuns": 5,
+      "discardedRuns": [],
+      "median": {
+        "time_to_table": 205.30000007152557,
+        "fcp": 68,
+        "lcp": 356,
+        "cls": 0,
+        "tti": 12.100000023841858,
+        "tbt": 154,
+        "initial_heap_size": 33100000,
+        "initial_used_heap": 16100000,
+        "request_count": 58,
+        "total_bytes": 305690,
+        "network_duration": 432,
+        "largest_request": 96763,
+        "avg_api_response_time": 1,
+        "total_navigation_time": 937
+      },
+      "mean": {
+        "time_to_table": 208.4400000333786,
+        "fcp": 68.8,
+        "lcp": 355.2,
+        "cls": 0,
+        "tti": 12.220000004768371,
+        "tbt": 152.8,
+        "initial_heap_size": 33100000,
+        "initial_used_heap": 16100000,
+        "request_count": 58,
+        "total_bytes": 305690,
+        "network_duration": 431.2,
+        "largest_request": 96763,
+        "avg_api_response_time": 2.6,
+        "total_navigation_time": 935.2
+      },
+      "min": {
+        "time_to_table": 204.70000004768372,
+        "fcp": 68,
+        "lcp": 340,
+        "cls": 0,
+        "tti": 12.100000023841858,
+        "tbt": 140,
+        "initial_heap_size": 33100000,
+        "initial_used_heap": 16100000,
+        "request_count": 58,
+        "total_bytes": 305690,
+        "network_duration": 414,
+        "largest_request": 96763,
+        "avg_api_response_time": 1,
+        "total_navigation_time": 917
+      },
+      "max": {
+        "time_to_table": 220.10000002384186,
+        "fcp": 72,
+        "lcp": 368,
+        "cls": 0,
+        "tti": 12.399999976158142,
+        "tbt": 162,
+        "initial_heap_size": 33100000,
+        "initial_used_heap": 16100000,
+        "request_count": 58,
+        "total_bytes": 305690,
+        "network_duration": 448,
+        "largest_request": 96763,
+        "avg_api_response_time": 6,
+        "total_navigation_time": 951
+      },
+      "stdDev": {
+        "time_to_table": 5.896982275718354,
+        "fcp": 1.5999999999999999,
+        "lcp": 9.260669522232181,
+        "cls": 0,
+        "tti": 0.14696936120683612,
+        "tbt": 8.059776671843954,
+        "initial_heap_size": 0,
+        "initial_used_heap": 0,
+        "request_count": 0,
+        "total_bytes": 0,
+        "network_duration": 10.777754868245983,
+        "largest_request": 0,
+        "avg_api_response_time": 2.0591260281974,
+        "total_navigation_time": 10.851727973000429
+      },
+      "cv": {
+        "time_to_table": 0.02829102991160065,
+        "fcp": 0.023255813953488372,
+        "lcp": 0.026071704736014025,
+        "cls": 0,
+        "tti": 0.012026952630890929,
+        "tbt": 0.05274722952777457,
+        "initial_heap_size": 0,
+        "initial_used_heap": 0,
+        "request_count": 0,
+        "total_bytes": 0,
+        "network_duration": 0.024994793293705898,
+        "largest_request": 0,
+        "avg_api_response_time": 0.7919715493066922,
+        "total_navigation_time": 0.011603644111420475
+      }
+    },
+    {
+      "framework": "Preact",
+      "scenario": "initial-page-load-cold-browser",
+      "totalRuns": 5,
+      "discardedRuns": [],
+      "median": {
+        "time_to_table": 148.69999992847443,
+        "fcp": 56,
+        "lcp": 296,
+        "cls": 0,
+        "tti": 12.200000047683716,
+        "tbt": 94,
+        "initial_heap_size": 11200000,
+        "initial_used_heap": 10000000,
+        "request_count": 58,
+        "total_bytes": 233742,
+        "network_duration": 377,
+        "largest_request": 69470,
+        "avg_api_response_time": 2,
+        "total_navigation_time": 882
+      },
+      "mean": {
+        "time_to_table": 148.32000000476836,
+        "fcp": 55.2,
+        "lcp": 294.4,
+        "cls": 0,
+        "tti": 12.180000019073486,
+        "tbt": 92.2,
+        "initial_heap_size": 10960000,
+        "initial_used_heap": 10000000,
+        "request_count": 58,
+        "total_bytes": 233742,
+        "network_duration": 374,
+        "largest_request": 69470,
+        "avg_api_response_time": 1.8,
+        "total_navigation_time": 877.6
+      },
+      "min": {
+        "time_to_table": 147.39999997615814,
+        "fcp": 52,
+        "lcp": 280,
+        "cls": 0,
+        "tti": 12,
+        "tbt": 78,
+        "initial_heap_size": 10600000,
+        "initial_used_heap": 10000000,
+        "request_count": 58,
+        "total_bytes": 233742,
+        "network_duration": 358,
+        "largest_request": 69470,
+        "avg_api_response_time": 1,
+        "total_navigation_time": 861
+      },
+      "max": {
+        "time_to_table": 148.90000009536743,
+        "fcp": 56,
+        "lcp": 304,
+        "cls": 0,
+        "tti": 12.399999976158142,
+        "tbt": 102,
+        "initial_heap_size": 11200000,
+        "initial_used_heap": 10000000,
+        "request_count": 58,
+        "total_bytes": 233742,
+        "network_duration": 383,
+        "largest_request": 69470,
+        "avg_api_response_time": 2,
+        "total_navigation_time": 887
+      },
+      "stdDev": {
+        "time_to_table": 0.574108031019007,
+        "fcp": 1.5999999999999999,
+        "lcp": 7.838367176906169,
+        "cls": 0,
+        "tti": 0.1600000053644218,
+        "tbt": 7.807688518377254,
+        "initial_heap_size": 293938.7691339814,
+        "initial_used_heap": 0,
+        "request_count": 0,
+        "total_bytes": 0,
+        "network_duration": 8.78635305459552,
+        "largest_request": 0,
+        "avg_api_response_time": 0.4000000000000001,
+        "total_navigation_time": 9.00222194794152
+      },
+      "cv": {
+        "time_to_table": 0.00387073915183758,
+        "fcp": 0.02898550724637681,
+        "lcp": 0.026624888508512804,
+        "cls": 0,
+        "tti": 0.01313628941821568,
+        "tbt": 0.08468208805181403,
+        "initial_heap_size": 0.02681923076039976,
+        "initial_used_heap": 0,
+        "request_count": 0,
+        "total_bytes": 0,
+        "network_duration": 0.023492922605870374,
+        "largest_request": 0,
+        "avg_api_response_time": 0.22222222222222227,
+        "total_navigation_time": 0.010257773413789334
+      }
+    },
+    {
+      "framework": "VueVapor",
+      "scenario": "initial-page-load-cold-browser",
+      "totalRuns": 5,
+      "discardedRuns": [],
+      "median": {
+        "time_to_table": 282.59999990463257,
+        "fcp": 72,
+        "lcp": 428,
+        "cls": 0,
+        "tti": 12.099999904632568,
+        "tbt": 223,
+        "initial_heap_size": 39600000,
+        "initial_used_heap": 29400000,
+        "request_count": 58,
+        "total_bytes": 376823,
+        "network_duration": 502,
+        "largest_request": 167481,
+        "avg_api_response_time": 1,
+        "total_navigation_time": 1005
+      },
+      "mean": {
+        "time_to_table": 282.8599999904633,
+        "fcp": 72,
+        "lcp": 432.8,
+        "cls": 0,
+        "tti": 12.079999971389771,
+        "tbt": 225.2,
+        "initial_heap_size": 39600000,
+        "initial_used_heap": 26880000,
+        "request_count": 58,
+        "total_bytes": 376823,
+        "network_duration": 504,
+        "largest_request": 167481,
+        "avg_api_response_time": 0.8,
+        "total_navigation_time": 1008
+      },
+      "min": {
+        "time_to_table": 278.7000000476837,
+        "fcp": 72,
+        "lcp": 424,
+        "cls": 0,
+        "tti": 12,
+        "tbt": 217,
+        "initial_heap_size": 39600000,
+        "initial_used_heap": 23100000,
+        "request_count": 58,
+        "total_bytes": 376823,
+        "network_duration": 493,
+        "largest_request": 167481,
+        "avg_api_response_time": 0,
+        "total_navigation_time": 997
+      },
+      "max": {
+        "time_to_table": 286.7999999523163,
+        "fcp": 72,
+        "lcp": 444,
+        "cls": 0,
+        "tti": 12.199999928474426,
+        "tbt": 234,
+        "initial_heap_size": 39600000,
+        "initial_used_heap": 29400000,
+        "request_count": 58,
+        "total_bytes": 376823,
+        "network_duration": 520,
+        "largest_request": 167481,
+        "avg_api_response_time": 1,
+        "total_navigation_time": 1024
+      },
+      "stdDev": {
+        "time_to_table": 2.892472973089798,
+        "fcp": 0,
+        "lcp": 7.756287771866126,
+        "cls": 0,
+        "tti": 0.0748331209730692,
+        "tbt": 5.81033561853358,
+        "initial_heap_size": 0,
+        "initial_used_heap": 3086357.0759068043,
+        "request_count": 0,
+        "total_bytes": 0,
+        "network_duration": 8.921883209278185,
+        "largest_request": 0,
+        "avg_api_response_time": 0.4000000000000001,
+        "total_navigation_time": 9.011104260855047
+      },
+      "cv": {
+        "time_to_table": 0.010225811260649503,
+        "fcp": 0,
+        "lcp": 0.017921182467343175,
+        "cls": 0,
+        "tti": 0.006194794797210571,
+        "tbt": 0.025800779833630463,
+        "initial_heap_size": 0,
+        "initial_used_heap": 0.11481983169296146,
+        "request_count": 0,
+        "total_bytes": 0,
+        "network_duration": 0.017702149224758303,
+        "largest_request": 0,
+        "avg_api_response_time": 0.5000000000000001,
+        "total_navigation_time": 0.00893958756037207
+      }
+    },
+    {
+      "framework": "Solid2",
+      "scenario": "initial-page-load-cold-browser",
+      "totalRuns": 5,
+      "discardedRuns": [],
+      "median": {
+        "time_to_table": 281.39999997615814,
+        "fcp": 452,
+        "lcp": 452,
+        "cls": 0,
+        "tti": 12,
+        "tbt": 247,
+        "initial_heap_size": 72200000,
+        "initial_used_heap": 50400000,
+        "request_count": 58,
+        "total_bytes": 325648,
+        "network_duration": 504,
+        "largest_request": 107118,
+        "avg_api_response_time": 2,
+        "total_navigation_time": 1008
+      },
+      "mean": {
+        "time_to_table": 279.90000002384187,
+        "fcp": 455.2,
+        "lcp": 455.2,
+        "cls": 0,
+        "tti": 12.1,
+        "tbt": 252.4,
+        "initial_heap_size": 72200000,
+        "initial_used_heap": 50400000,
+        "request_count": 58,
+        "total_bytes": 325648,
+        "network_duration": 504.2,
+        "largest_request": 107118,
+        "avg_api_response_time": 1.6,
+        "total_navigation_time": 1008.4
+      },
+      "min": {
+        "time_to_table": 273.7000000476837,
+        "fcp": 448,
+        "lcp": 448,
+        "cls": 0,
+        "tti": 11.899999976158142,
+        "tbt": 245,
+        "initial_heap_size": 72200000,
+        "initial_used_heap": 50400000,
+        "request_count": 58,
+        "total_bytes": 325648,
+        "network_duration": 501,
+        "largest_request": 107118,
+        "avg_api_response_time": 1,
+        "total_navigation_time": 1006
+      },
+      "max": {
+        "time_to_table": 285.2000000476837,
+        "fcp": 464,
+        "lcp": 464,
+        "cls": 0,
+        "tti": 12.399999976158142,
+        "tbt": 266,
+        "initial_heap_size": 72200000,
+        "initial_used_heap": 50400000,
+        "request_count": 58,
+        "total_bytes": 325648,
+        "network_duration": 507,
+        "largest_request": 107118,
+        "avg_api_response_time": 2,
+        "total_navigation_time": 1011
+      },
+      "stdDev": {
+        "time_to_table": 5.002799192514901,
+        "fcp": 5.878775382679627,
+        "lcp": 5.878775382679627,
+        "cls": 0,
+        "tti": 0.17888544086558583,
+        "tbt": 7.989993742175272,
+        "initial_heap_size": 0,
+        "initial_used_heap": 0,
+        "request_count": 0,
+        "total_bytes": 0,
+        "network_duration": 2.1354156504062622,
+        "largest_request": 0,
+        "avg_api_response_time": 0.4898979485566356,
+        "total_navigation_time": 1.8547236990991407
+      },
+      "cv": {
+        "time_to_table": 0.017873523372950208,
+        "fcp": 0.012914708661422731,
+        "lcp": 0.012914708661422731,
+        "cls": 0,
+        "tti": 0.014783920732693044,
+        "tbt": 0.031656076633024055,
+        "initial_heap_size": 0,
+        "initial_used_heap": 0,
+        "request_count": 0,
+        "total_bytes": 0,
+        "network_duration": 0.004235255157489612,
+        "largest_request": 0,
+        "avg_api_response_time": 0.30618621784789724,
+        "total_navigation_time": 0.0018392737991859785
+      }
+    }
+  ],
+  "buildMetrics": {}
+}

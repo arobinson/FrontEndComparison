@@ -1,13 +1,13 @@
 # November 2026 refresh — merged table of record (built 2026-11-19)
 
-The table of record for the November refresh, merging three measurement sets (draft until Andrew
-reviews; the A31 expand-scenario redesign it depends on is uncommitted):
+The table of record for the November refresh, merging three measurement sets. Reviewed and published with the
+November 2026 post; the A31 expand-scenario redesign it depends on is committed as 4defa96.
 
 | Rows | Source | Code state |
 |---|---|---|
 | All scenarios except Expand, the 7 non-Solid apps | the 2026-11-15 quiet-machine run (`composite-2026-11-15.md` and its CSVs) | 84045d5 |
 | All scenarios except Expand, Solid + Solid 2 | the 2026-11-19 post-A30 run (`composite-2026-11-19.md` and its CSVs) | a75708c (cell subtrees update in place) |
-| **Expand (20 toggles), all 9 apps** | new 2026-11-19 run of the redesigned scenario (A31 draft) | a75708c + uncommitted A31 harness change |
+| **Expand (20 toggles), all 9 apps** | new 2026-11-19 run of the redesigned scenario (A31) | a75708c + 4defa96 (A31 harness change) |
 
 Merging Nov 15 and Nov 19 rows is justified by the Nov 19 run reproducing the Nov 15 medians for
 the non-Solid apps on every scenario (e.g. Preact Page 323 both runs, Svelte 275 vs 277,
@@ -79,7 +79,7 @@ Nov 15 values; Solid and Solid 2 re-measured after A30 (+0.1 KB on `/list` each,
 
 ## Footnotes / caveats
 
-1. **The Expand column changed definition (A31 draft).** It is now the total duration of 20
+1. **The Expand column changed definition (A31).** It is now the total duration of 20
    expand/collapse cycles across 20 different truncated rows, each action waiting for its own paint.
    The December and Nov 15 single-toggle numbers were frame-quantized (bins at ~5/17/27 ms; Svelte's
    and Vapor's 5-round medians flipped bins between runs), so **totals are not comparable across the
@@ -95,5 +95,4 @@ Nov 15 values; Solid and Solid 2 re-measured after A30 (+0.1 KB on `/list` each,
    median is two-valued (~150 vs ~300; both runs); A27 footnotes apply to filter, clear, expand,
    back and page.
 4. **Solid rows measure a75708c** (A30, cell subtrees update in place); the other rows measure
-   84045d5. The A31 harness change this file's Expand row depends on is uncommitted at the time of
-   writing, as is this file.
+   84045d5. The Expand row measures a75708c with the A31 harness change (4defa96).

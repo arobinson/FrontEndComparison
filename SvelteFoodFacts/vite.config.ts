@@ -16,7 +16,8 @@ export default defineConfig({
         strict: true
       }),
       paths: {
-        base: process.env.NODE_ENV === 'production' ? '/svelte' : ''
+        // SVELTE_BASE: demo builds only (scripts/build-demos.mjs); unset for dev and build:perf
+        base: process.env.SVELTE_BASE ?? (process.env.NODE_ENV === 'production' ? '/svelte' : '')
       }
     })
   ],

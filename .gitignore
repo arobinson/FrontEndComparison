@@ -40,3 +40,6 @@ yarn-error.log*
 
 # Lit
 /LitFoodFacts/dist/
+
+# Demo builds (scripts/build-demos.mjs); regenerated each run
+/demo-dist/
